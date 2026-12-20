@@ -1,0 +1,1067 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ember</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="scene-wrap">
+<svg id="stage" viewBox="0 0 1000 1000" role="button" tabindex="0" aria-label="Зажечь сигарету">
+<defs>
+ <linearGradient id="paperG" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#d8d6d1"/>
+  <stop offset=".35" stop-color="#f7f6f3"/>
+  <stop offset=".65" stop-color="#efeeea"/>
+  <stop offset="1" stop-color="#cfcac2"/>
+ </linearGradient>
+ <linearGradient id="filterG" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#b88952"/>
+  <stop offset=".3" stop-color="#e7c98a"/>
+  <stop offset=".55" stop-color="#d8b06a"/>
+  <stop offset="1" stop-color="#a06d3a"/>
+ </linearGradient>
+ <linearGradient id="ashG" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#8f8c87"/>
+  <stop offset=".45" stop-color="#6a6864"/>
+  <stop offset="1" stop-color="#3f3d3a"/>
+ </linearGradient>
+ <radialGradient id="emberG" cx="50%" cy="45%" r="60%">
+  <stop offset="0" stop-color="#ffe3a1"/>
+  <stop offset=".35" stop-color="#ff8a3a"/>
+  <stop offset=".7" stop-color="#d63a18" stop-opacity=".7"/>
+  <stop offset="1" stop-color="#d63a18" stop-opacity="0"/>
+ </radialGradient>
+ <radialGradient id="glowG" cx="50%" cy="50%" r="50%">
+  <stop offset="0" stop-color="#ffb06a" stop-opacity=".55"/>
+  <stop offset=".35" stop-color="#ff7a32" stop-opacity=".22"/>
+  <stop offset="1" stop-color="#ff6a1a" stop-opacity="0"/>
+ </radialGradient>
+ <radialGradient id="flashG" cx="50%" cy="50%" r="50%">
+  <stop offset="0" stop-color="#fff6dc"/>
+  <stop offset=".45" stop-color="#ffb35c" stop-opacity=".55"/>
+  <stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/>
+ </radialGradient>
+ <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#4a4a4d"/>
+  <stop offset=".2" stop-color="#d8d9dc"/>
+  <stop offset=".5" stop-color="#8f9094"/>
+  <stop offset=".8" stop-color="#cfd0d3"/>
+  <stop offset="1" stop-color="#3f3f42"/>
+ </linearGradient>
+ <linearGradient id="flameG" x1="0" y1="1" x2="0" y2="0">
+  <stop offset="0" stop-color="#5a86ff" stop-opacity=".65"/>
+  <stop offset=".25" stop-color="#ffbe63"/>
+  <stop offset=".72" stop-color="#ff7a24" stop-opacity=".95"/>
+  <stop offset="1" stop-color="#ff5a10" stop-opacity="0"/>
+ </linearGradient>
+ <linearGradient id="lighterBlue" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#0f56a8"/>
+  <stop offset=".18" stop-color="#2a86df"/>
+  <stop offset=".45" stop-color="#1769c2"/>
+  <stop offset=".78" stop-color="#125aa8"/>
+  <stop offset="1" stop-color="#0d4d93"/>
+ </linearGradient>
+ <linearGradient id="lighterMetal" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#8a8c90"/>
+  <stop offset=".2" stop-color="#e4e5e8"/>
+  <stop offset=".45" stop-color="#b8babf"/>
+  <stop offset=".7" stop-color="#d6d8dc"/>
+  <stop offset="1" stop-color="#7e8085"/>
+ </linearGradient>
+ <linearGradient id="lighterMetalVert" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#f2f3f5" stop-opacity=".55"/>
+  <stop offset=".4" stop-color="#ffffff" stop-opacity="0"/>
+  <stop offset="1" stop-color="#000000" stop-opacity=".18"/>
+ </linearGradient>
+ <linearGradient id="lighterBody" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#7c7f84"/>
+  <stop offset=".12" stop-color="#d6d8dc"/>
+  <stop offset=".28" stop-color="#aeb1b7"/>
+  <stop offset=".5" stop-color="#f0f1f3"/>
+  <stop offset=".72" stop-color="#9a9da3"/>
+  <stop offset=".88" stop-color="#cfd2d7"/>
+  <stop offset="1" stop-color="#6f7277"/>
+ </linearGradient>
+ <linearGradient id="lighterBodyDark" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#bfc2c7"/>
+  <stop offset=".35" stop-color="#8d9095"/>
+  <stop offset="1" stop-color="#5f6267"/>
+ </linearGradient>
+ <linearGradient id="lighterLidGrad" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#7a7d82"/>
+  <stop offset=".15" stop-color="#d8dadf"/>
+  <stop offset=".45" stop-color="#b3b6bc"/>
+  <stop offset=".6" stop-color="#eceef1"/>
+  <stop offset=".85" stop-color="#a4a7ad"/>
+  <stop offset="1" stop-color="#6d7075"/>
+ </linearGradient>
+ <radialGradient id="flameGlowG" cx="50%" cy="70%" r="60%">
+  <stop offset="0%" stop-color="#fff2c0" stop-opacity=".9"/>
+  <stop offset="35%" stop-color="#ffb45a" stop-opacity=".55"/>
+  <stop offset="100%" stop-color="#ff7a1a" stop-opacity="0"/>
+ </radialGradient>
+ <filter id="marlboroEmboss" x="-10%" y="-20%" width="120%" height="160%">
+  <feDropShadow dx="0" dy="1.1" stdDeviation="0.45" flood-color="#000" flood-opacity=".28"/>
+ </filter>
+ <linearGradient id="marlboroInk" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#3a3a3a"/>
+  <stop offset="45%" stop-color="#171717"/>
+  <stop offset="100%" stop-color="#101010"/>
+ </linearGradient>
+ <linearGradient id="packRedShade" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#ffffff" stop-opacity=".12"/>
+  <stop offset=".45" stop-color="#000000" stop-opacity="0"/>
+  <stop offset="1" stop-color="#000000" stop-opacity=".28"/>
+ </linearGradient>
+ <linearGradient id="packFaceShade" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#ffffff" stop-opacity=".18"/>
+  <stop offset=".2" stop-color="#ffffff" stop-opacity="0"/>
+  <stop offset=".82" stop-color="#000000" stop-opacity="0"/>
+  <stop offset="1" stop-color="#000000" stop-opacity=".2"/>
+ </linearGradient>
+ <radialGradient id="bgGlow" cx="50%" cy="44%" r="58%">
+  <stop offset="0%" stop-color="#3a3a3f" stop-opacity=".42"/>
+  <stop offset="40%" stop-color="#1f1f22" stop-opacity=".28"/>
+  <stop offset="100%" stop-color="#0a0a0a" stop-opacity="0"/>
+ </radialGradient>
+ <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
+  <feGaussianBlur stdDeviation="5"/>
+ </filter>
+ <filter id="smokeBlur" x="-30%" y="-20%" width="160%" height="140%">
+  <feGaussianBlur stdDeviation="1.8"/>
+ </filter>
+ <clipPath id="disc"><circle cx="500" cy="500" r="470"/></clipPath>
+ <clipPath id="paperClip"><rect id="paperClipRect" x="339" y="340" width="26" height="404" rx="2"/></clipPath>
+
+ <!-- бензиновые зажигалки -->
+ <linearGradient id="lmBodyG" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#1d1f23"/>
+  <stop offset=".22" stop-color="#55595f"/>
+  <stop offset=".5" stop-color="#2b2d31"/>
+  <stop offset=".78" stop-color="#4c5056"/>
+  <stop offset="1" stop-color="#181a1d"/>
+ </linearGradient>
+ <pattern id="lmTex" width="7.5" height="7.5" patternUnits="userSpaceOnUse">
+  <path d="M3.75 0 L7.5 3.75 L3.75 7.5 L0 3.75 Z" fill="#0b0c0e" stroke="#8a8e96" stroke-opacity=".32" stroke-width=".5"/>
+ </pattern>
+ <linearGradient id="lmBrassG" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#e9cf8a"/>
+  <stop offset=".5" stop-color="#b98f3f"/>
+  <stop offset="1" stop-color="#7d5c22"/>
+ </linearGradient>
+ <linearGradient id="zpBrassG" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#7d5f28"/>
+  <stop offset=".16" stop-color="#c9a24a"/>
+  <stop offset=".42" stop-color="#f3e2a8"/>
+  <stop offset=".68" stop-color="#c69a45"/>
+  <stop offset="1" stop-color="#775a24"/>
+ </linearGradient>
+ <linearGradient id="zpPlateG" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#3a372f"/>
+  <stop offset=".5" stop-color="#232119"/>
+  <stop offset="1" stop-color="#34302a"/>
+ </linearGradient>
+ <linearGradient id="petrolFlameG" x1="0" y1="1" x2="0" y2="0">
+  <stop offset="0" stop-color="#ffcf6e"/>
+  <stop offset=".35" stop-color="#ffab48"/>
+  <stop offset=".75" stop-color="#ff8a35"/>
+  <stop offset="1" stop-color="#ff7a2c"/>
+ </linearGradient>
+ <linearGradient id="petrolFlameInnerG" x1="0" y1="1" x2="0" y2="0">
+  <stop offset="0" stop-color="#ffe9a8"/>
+  <stop offset=".6" stop-color="#ffd27a"/>
+  <stop offset="1" stop-color="#ffbc55"/>
+ </linearGradient>
+ <linearGradient id="petrolCoreG" x1="0" y1="1" x2="0" y2="0">
+  <stop offset="0" stop-color="#fffdf2"/>
+  <stop offset="1" stop-color="#fff0c2"/>
+ </linearGradient>
+ <clipPath id="chestFoilClip"><rect x="520" y="390" width="220" height="166"/></clipPath>
+ <linearGradient id="chestFoilG" gradientUnits="userSpaceOnUse" x1="520" y1="390" x2="740" y2="560">
+  <stop offset="0" stop-color="#8c6a4a"/>
+  <stop offset=".35" stop-color="#4a3a34"/>
+  <stop offset=".55" stop-color="#6b6f7a"/>
+  <stop offset=".75" stop-color="#3c2a22"/>
+  <stop offset="1" stop-color="#7a5a3c"/>
+ </linearGradient>
+ <radialGradient id="chestFoil2G" gradientUnits="userSpaceOnUse" cx="600" cy="470" r="140">
+  <stop offset="0" stop-color="#9aa2ad" stop-opacity=".55"/>
+  <stop offset=".6" stop-color="#5a4a40" stop-opacity=".25"/>
+  <stop offset="1" stop-color="#3a2412" stop-opacity="0"/>
+ </radialGradient>
+ <pattern id="chestSparkle" width="6" height="6" patternUnits="userSpaceOnUse">
+  <circle cx="1.2" cy="1.6" r=".55" fill="#c9c2b4" opacity=".4"/>
+  <circle cx="4" cy="4.4" r=".45" fill="#8a6a45" opacity=".5"/>
+  <circle cx="3" cy=".8" r=".3" fill="#e0d8c8" opacity=".35"/>
+ </pattern>
+ <linearGradient id="chestCreamG" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#f2e6cb"/>
+  <stop offset="1" stop-color="#e6d5b3"/>
+ </linearGradient>
+ <linearGradient id="chestBrownG" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#4a2c1a"/>
+  <stop offset="1" stop-color="#241208"/>
+ </linearGradient>
+ <linearGradient id="chestGoldG" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#f0d79a"/>
+  <stop offset=".5" stop-color="#c9a35a"/>
+  <stop offset="1" stop-color="#8a6228"/>
+ </linearGradient>
+ <clipPath id="chapTopClip"><rect x="520" y="390" width="220" height="200"/></clipPath>
+ <linearGradient id="chapBrownG" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#54331d"/>
+  <stop offset=".5" stop-color="#3f2614"/>
+  <stop offset="1" stop-color="#2a180d"/>
+ </linearGradient>
+ <linearGradient id="chapLowerG" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#6a4426" stop-opacity=".45"/>
+  <stop offset=".55" stop-color="#2a180d" stop-opacity="0"/>
+  <stop offset="1" stop-color="#150a04" stop-opacity=".65"/>
+ </linearGradient>
+ <radialGradient id="chapFoilG" gradientUnits="userSpaceOnUse" cx="610" cy="452" r="200">
+  <stop offset="0" stop-color="#f0d79a" stop-opacity=".95"/>
+  <stop offset=".35" stop-color="#c9a35a" stop-opacity=".7"/>
+  <stop offset=".65" stop-color="#8a5f2c" stop-opacity=".45"/>
+  <stop offset="1" stop-color="#3a2412" stop-opacity="0"/>
+ </radialGradient>
+ <radialGradient id="chapFoil2G" gradientUnits="userSpaceOnUse" cx="700" cy="530" r="150">
+  <stop offset="0" stop-color="#e8c987" stop-opacity=".8"/>
+  <stop offset=".5" stop-color="#a97a3a" stop-opacity=".45"/>
+  <stop offset="1" stop-color="#4a2c14" stop-opacity="0"/>
+ </radialGradient>
+ <pattern id="chapSparkle" width="7" height="7" patternUnits="userSpaceOnUse">
+  <circle cx="1.5" cy="2" r=".7" fill="#e6c98c" opacity=".5"/>
+  <circle cx="5" cy="5.5" r=".5" fill="#8a6231" opacity=".55"/>
+  <circle cx="3.5" cy="1" r=".35" fill="#f4e2b0" opacity=".45"/>
+ </pattern>
+ <radialGradient id="petrolGlowG">
+  <stop offset="0" stop-color="#ffb85c" stop-opacity=".5"/>
+  <stop offset=".5" stop-color="#ff9a3c" stop-opacity=".2"/>
+  <stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/>
+ </radialGradient>
+
+ <!-- фактура картона и дизеринг фона -->
+ <pattern id="cardGrain" width="5" height="5" patternUnits="userSpaceOnUse">
+  <circle cx="1" cy="1.4" r=".32" fill="#000" opacity=".05"/>
+  <circle cx="3.4" cy="3.2" r=".3" fill="#000" opacity=".045"/>
+  <circle cx="2.2" cy="4.6" r=".28" fill="#fff" opacity=".05"/>
+ </pattern>
+ <pattern id="sceneGrain" width="4" height="4" patternUnits="userSpaceOnUse">
+  <circle cx="1" cy="1" r=".4" fill="#fff" opacity=".012"/>
+  <circle cx="3" cy="2.6" r=".35" fill="#000" opacity=".035"/>
+ </pattern>
+</defs>
+
+<!-- центральный круг -->
+<circle cx="500" cy="500" r="470" fill="#2b2c2f" stroke="#8a8a8e" stroke-width="2" id="ring"/>
+<circle cx="500" cy="500" r="469" fill="none" stroke="#b0b0b4" stroke-width=".8" opacity=".18"/>
+<circle cx="500" cy="500" r="469" fill="url(#sceneGrain)"/>
+
+<g clip-path="url(#disc)">
+ <g id="scene">
+
+  <!-- СИГАРЕТА (вертикальная, тонкая, догорает до фильтра) -->
+  <g id="cigarette-mover">
+   <g id="cigarette" class="in a" transform="translate(91.52 222.56) scale(0.74)">
+    <ellipse id="cig-shadow" cx="352" cy="856" rx="26" ry="6" fill="#000" opacity=".32" filter="url(#softBlur)"/>
+
+    <!-- фильтр (неподвижный) -->
+    <g id="cig-filter">
+     <rect id="cig-filter-rect" x="339" y="744" width="26" height="110" rx="2.5" fill="url(#filterG)" stroke="#8a6438" stroke-width=".9"/>
+     <!-- пробковая фактура -->
+     <g id="cig-filter-dots" fill="#8a6438" opacity=".28">
+      <circle cx="343" cy="756" r=".9"/><circle cx="350" cy="762" r=".8"/><circle cx="358" cy="770" r=".9"/><circle cx="345" cy="778" r=".8"/>
+      <circle cx="354" cy="786" r=".9"/><circle cx="361" cy="794" r=".8"/><circle cx="346" cy="802" r=".8"/><circle cx="355" cy="810" r=".9"/>
+      <circle cx="343" cy="818" r=".8"/><circle cx="359" cy="826" r=".8"/><circle cx="349" cy="834" r=".9"/><circle cx="357" cy="844" r=".8"/>
+     </g>
+     <!-- ободок фильтра -->
+     <rect id="cig-filter-band" x="339" y="744" width="26" height="6" rx="1.2" fill="#d7bb7d" opacity=".95"/>
+     <rect id="cig-filter-line" x="339" y="750" width="26" height="1" fill="#8a6438" opacity=".35"/>
+     <!-- объём -->
+     <rect id="cig-filter-hi" x="341.5" y="744" width="2.2" height="110" rx="1" fill="#ffffff" opacity=".18"/>
+     <rect id="cig-filter-sh" x="360.5" y="744" width="2" height="110" rx="1" fill="#000" opacity=".10"/>
+     <text id="cig-filter-brand" x="354.5" y="800" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="5.6" letter-spacing="1.3" fill="#96702a" opacity="0" transform="rotate(-90 354.5 800)">CHAPMAN</text>
+    </g>
+
+    <!-- бумажная часть (высота меняется из JS, низ фиксирован у фильтра) -->
+    <g id="cig-paper-wrap">
+     <rect id="cig-paper" x="339" y="340" width="26" height="404" rx="2" fill="url(#paperG)" stroke="#d2cdc6" stroke-width=".9"/>
+
+     <line id="cig-paper-highlight" x1="343" y1="342" x2="343" y2="742" stroke="#ffffff" stroke-opacity=".58" stroke-width="1.8"/>
+     <line id="cig-paper-seam" x1="361.5" y1="342" x2="361.5" y2="742" stroke="#bdbab3" stroke-opacity=".45" stroke-width=".9"/>
+    </g>
+
+    <!-- верхняя часть: пепел и тлеющий кончик (двигается вниз при сгорании) -->
+    <g id="cig-tip">
+     <!-- неровный пепел -->
+     <path id="cig-ash" d="M339 342 L339 326 C340 321, 344 320, 348 322 C351 318, 356 319, 360 322 C363 321, 365 324, 365 328 L365 342 Z" fill="url(#ashG)" stroke="#5a5855" stroke-width=".9"/>
+     <path d="M340 338 C344 334, 349 337, 352 334 C356 332, 360 335, 364 333" fill="none" stroke="#8a8885" stroke-width=".8" opacity=".7"/>
+     <rect id="cig-ash-line" x="339" y="340" width="26" height="4.5" rx="1" fill="#3f3d3a" opacity=".6"/>
+
+     <!-- тлеющий кончик -->
+     <g id="ember" class="ember">
+      <ellipse id="ember-glow" cx="352" cy="336" rx="18" ry="12" fill="url(#emberG)"/>
+      <ellipse id="ember-core" cx="352" cy="341" rx="11" ry="4.5" fill="#ff9a4a" opacity=".88"/>
+      <path id="ember-crack" d="M341 341 C345 338, 348 344, 352 340 C356 336, 360 343, 363 340" fill="none" stroke="#ffd58a" stroke-width="1.2" stroke-linecap="round" opacity=".95"/>
+      <path d="M344 337 C347 335, 350 339, 353 336 C356 334, 359 337, 361 335" fill="none" stroke="#ffb067" stroke-width=".8" stroke-linecap="round" opacity=".75"/>
+     </g>
+    </g>
+
+    <!-- дым (несколько тонких струй, следует за кончиком) -->
+    <g id="smoke" class="smoke" fill="none" stroke-linecap="round" filter="url(#smokeBlur)">
+     <path class="smoke-s s1" d="M350 318 C342 294 356 276 346 250 C338 228 350 210 344 188" stroke="#e3e3e3" stroke-width="2.1"/>
+     <path class="smoke-s s2" d="M355 322 C364 298 350 280 360 254 C368 232 356 214 362 194" stroke="#d8d8d8" stroke-width="1.7"/>
+     <path class="smoke-s s3" d="M352 314 C346 290 356 272 348 248 C342 226 352 210 346 190" stroke="#efefef" stroke-width="1.3"/>
+     <path class="smoke-s s4" d="M347 326 C336 302 350 282 342 258 C334 236 344 220 338 200" stroke="#dcdcdc" stroke-width="1.8"/>
+     <path class="smoke-s s5" d="M357 316 C366 292 354 274 362 250 C370 230 360 214 366 196" stroke="#e8e8e8" stroke-width="1.2"/>
+    </g>
+   </g>
+  </g>
+
+  <!-- ПАЧКИ (переключаются по выбору) -->
+  <g id="pack" class="in b">
+  <g id="pack-marlboro" data-pack-id="marlboro-red" transform="translate(-20 -55) translate(648 623) scale(1.2) translate(-648 -623)">
+   <ellipse cx="648" cy="862" rx="136" ry="12" fill="#000" opacity=".42" filter="url(#softBlur)"/>
+
+   <g id="pack-body">
+    <!-- боковая грань (небольшая перспектива) -->
+    <path d="M740 404 L772 424 L772 846 L740 860 Z" fill="#b7b2a8" stroke="#8f8a82" stroke-width="1"/>
+    <path d="M740 600 L772 618 L772 846 L740 860 Z" fill="#a5121b" opacity=".95"/>
+    <path d="M772 424 L772 846" stroke="#000" stroke-opacity=".12" stroke-width="1"/>
+
+    <!-- внутренняя часть пачки (видна при открытой крышке) -->
+    <g id="pack-inner">
+     <rect x="524" y="404" width="212" height="60" rx="2" fill="#d8d3c9" stroke="#bdb8ae" stroke-width="1"/>
+     <g fill="#f2eee8" stroke="#d2cdc4" stroke-width=".8">
+      <rect x="532" y="396" width="10" height="58" rx="2"/>
+      <rect x="545" y="394" width="10" height="60" rx="2"/>
+      <rect x="558" y="396" width="10" height="58" rx="2"/>
+      <rect x="571" y="394" width="10" height="60" rx="2"/>
+      <rect x="584" y="396" width="10" height="58" rx="2"/>
+      <rect x="597" y="394" width="10" height="60" rx="2"/>
+      <rect x="610" y="396" width="10" height="58" rx="2"/>
+      <rect x="623" y="394" width="10" height="60" rx="2"/>
+      <rect x="636" y="396" width="10" height="58" rx="2"/>
+      <rect x="649" y="394" width="10" height="60" rx="2"/>
+      <rect x="662" y="396" width="10" height="58" rx="2"/>
+      <rect x="675" y="394" width="10" height="60" rx="2"/>
+      <rect x="688" y="396" width="10" height="58" rx="2"/>
+      <rect x="701" y="394" width="10" height="60" rx="2"/>
+      <rect x="714" y="396" width="10" height="58" rx="2"/>
+     </g>
+     <rect x="524" y="448" width="212" height="10" fill="#cfc9bf" opacity=".9"/>
+    </g>
+
+    <!-- передняя грань -->
+    <rect x="520" y="390" width="220" height="470" rx="3" fill="#f4efe7" stroke="#2a2a2a" stroke-width="1.5"/>
+
+    <!-- красное поле с узнаваемым шевроном -->
+    <path d="M521.5 600 L630 510 L738.5 600 L738.5 857.5 L521.5 857.5 Z" fill="#d11f2a"/>
+    <!-- лёгкая глубина красного -->
+    <path d="M521.5 600 L630 510 L738.5 600 L738.5 857.5 L521.5 857.5 Z" fill="url(#packRedShade)" opacity=".55"/>
+
+    <!-- белая кайма по шеврону (характерная деталь) -->
+    <path d="M521.5 600 L630 510 L738.5 600" fill="none" stroke="#f4efe7" stroke-width="3.2" stroke-linejoin="miter"/>
+
+    <!-- линия крышки и швы упаковки -->
+    <line x1="521.5" y1="448" x2="738.5" y2="448" stroke="#2a2a2a" stroke-opacity=".28" stroke-width="1.2"/>
+    <line x1="521.5" y1="452" x2="738.5" y2="452" stroke="#ffffff" stroke-opacity=".45" stroke-width="1"/>
+    <line x1="630" y1="600" x2="630" y2="857" stroke="#000" stroke-opacity=".05" stroke-width="1"/>
+
+    <!-- блок бренда (остается неподвижным, не деформируется при анимации) -->
+    <g id="marlboro-logo" transform="translate(630 0) scale(0.84 1) translate(-630 0)">
+     <!-- лёгкий блик/тиснение по краю -->
+     <text x="630" y="496" text-anchor="middle" font-family="'Palatino Linotype','Book Antiqua',Georgia,'Times New Roman',serif" font-weight="700" font-size="50" fill="none" stroke="#f3efe8" stroke-width="1.1" stroke-opacity=".35" letter-spacing="-0.6" textLength="152" lengthAdjust="spacingAndGlyphs">Marlboro</text>
+     <text x="630" y="496" text-anchor="middle" font-family="'Palatino Linotype','Book Antiqua',Georgia,'Times New Roman',serif" font-weight="700" font-size="50" fill="url(#marlboroInk)" stroke="#2a2a2a" stroke-width=".35" paint-order="stroke fill" letter-spacing="-0.6" textLength="152" lengthAdjust="spacingAndGlyphs" filter="url(#marlboroEmboss)">Marlboro</text>
+    </g>
+    <!-- тонкий декоративный акцент под маркой -->
+    <rect x="577" y="514" width="106" height="3" rx="1.5" fill="#d11f2a" opacity=".9"/>
+
+    <!-- герб/эмблема (стилизованно, минимально) -->
+    <path d="M618 548 L630 536 L642 548 L642 566 L630 574 L618 566 Z" fill="none" stroke="#1e1e1e" stroke-width="1.2" opacity=".75"/>
+    <path d="M630 542 L630 568 M623 552 L637 552" stroke="#1e1e1e" stroke-width="1" opacity=".55"/>
+
+    <!-- шеврон на красном поле -->
+    <path d="M592 732 L630 690 L668 732" fill="none" stroke="#f4efe7" stroke-width="3.2" stroke-linecap="square" stroke-linejoin="miter"/>
+    <path d="M604 746 L630 716 L656 746" fill="none" stroke="#f4efe7" stroke-width="2.2" stroke-linecap="square" stroke-linejoin="miter" opacity=".92"/>
+
+    <!-- нижняя печать (по-русски) -->
+    <text x="630" y="796" text-anchor="middle" font-family="Arial,'Helvetica Neue',sans-serif" font-weight="700" font-size="9" fill="#f4efe7" letter-spacing="2" textLength="92" lengthAdjust="spacingAndGlyphs" opacity=".92">20 СИГАРЕТ</text>
+
+    <!-- предупреждающая плашка -->
+    <g id="warning-plaque">
+     <rect x="540" y="808" width="180" height="34" rx="2" fill="#f5f3ee" stroke="#d9d6cf" stroke-width="1"/>
+     <text x="630" y="830" text-anchor="middle" font-family="Arial,'Helvetica Neue',sans-serif" font-weight="800" font-size="15" fill="#111111" letter-spacing="0.8" textLength="152" lengthAdjust="spacingAndGlyphs">КУРЕНИЕ УБИВАЕТ</text>
+    </g>
+
+    <!-- откидная крышка -->
+    <g id="pack-lid">
+     <!-- верхняя грань / крышка -->
+     <path d="M520 390 L552 372 L772 372 L740 390 Z" fill="#ece8df" stroke="#bdb8ae" stroke-width="1"/>
+     <path d="M552 372 L552 390" stroke="#b9b4aa" stroke-width="1" opacity=".7"/>
+     <path d="M740 390 L772 372" stroke="#b9b4aa" stroke-width="1" opacity=".7"/>
+     <path d="M536 390 L560 378 L748 378 L732 390 Z" fill="#d7d2c8" opacity=".75"/>
+     <!-- передняя часть крышки -->
+     <rect x="520" y="390" width="220" height="58" rx="3" fill="#f4efe7" stroke="#2a2a2a" stroke-width="1.2"/>
+     <text x="630" y="428" text-anchor="middle" font-family="Arial,'Helvetica Neue',sans-serif" font-weight="700" font-size="9.5" fill="#3a3a3a" letter-spacing="2.2" textLength="150" lengthAdjust="spacingAndGlyphs">СИГАРЕТЫ С ФИЛЬТРОМ</text>
+     <line x1="521.5" y1="448" x2="738.5" y2="448" stroke="#2a2a2a" stroke-opacity=".28" stroke-width="1.2"/>
+     <line x1="521.5" y1="452" x2="738.5" y2="452" stroke="#ffffff" stroke-opacity=".45" stroke-width="1"/>
+     <rect x="520" y="390" width="220" height="58" rx="3" fill="url(#packFaceShade)" opacity=".35"/>
+    </g>
+
+    <!-- блики и тени для реалистичности -->
+    <rect x="520" y="390" width="220" height="470" rx="3" fill="url(#packFaceShade)" opacity=".55"/>
+    <path d="M524 392 L560 392 L548 858 L524 858 Z" fill="#ffffff" opacity=".10"/>
+    <path d="M700 392 L738 392 L738 858 L718 858 Z" fill="#000" opacity=".07"/>
+    <path d="M521.5 700 L738.5 700 L738.5 857.5 L521.5 857.5 Z" fill="#000" opacity=".06"/>
+    <!-- финиш: зерно картона, острые блики и глубина сгиба -->
+    <rect x="520" y="390" width="220" height="470" rx="3" fill="url(#cardGrain)"/>
+    <rect x="521" y="452" width="218" height="7" fill="#000" opacity=".07"/>
+    <path d="M521.6 858.4 L521.6 391.6 L738.6 391.6" fill="none" stroke="#ffffff" stroke-opacity=".2" stroke-width="1"/>
+    <path d="M738.4 391.6 L738.4 858.4 L521.6 858.4" fill="none" stroke="#000000" stroke-opacity=".26" stroke-width="1"/>
+    <rect x="520" y="390" width="220" height="470" rx="3" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="1"/>
+   </g>
+  </g>
+  <g id="pack-camel" data-pack-id="camel-filters" style="display:none" transform="translate(-20 -55) translate(648 623) scale(1.2) translate(-648 -623)">
+   <ellipse cx="648" cy="862" rx="136" ry="12" fill="#000" opacity=".38" filter="url(#softBlur)"/>
+   <g id="pack-camel-body">
+    <!-- боковая грань -->
+    <path d="M740 404 L772 424 L772 846 L740 860 Z" fill="#ddd0b2" stroke="#b9aa8d" stroke-width="1"/>
+    <path d="M740 560 L772 578 L772 846 L740 860 Z" fill="#d0c19e" opacity=".95"/>
+
+    <!-- внутренняя часть пачки -->
+    <g id="pack-camel-inner">
+     <rect x="524" y="404" width="212" height="60" rx="2" fill="#e7dcc4" stroke="#cfc2a8" stroke-width="1"/>
+     <g fill="#f5ecd8" stroke="#d8ccb3" stroke-width=".8">
+      <rect x="532" y="396" width="10" height="58" rx="2"/><rect x="545" y="394" width="10" height="60" rx="2"/>
+      <rect x="558" y="396" width="10" height="58" rx="2"/><rect x="571" y="394" width="10" height="60" rx="2"/>
+      <rect x="584" y="396" width="10" height="58" rx="2"/><rect x="597" y="394" width="10" height="60" rx="2"/>
+      <rect x="610" y="396" width="10" height="58" rx="2"/><rect x="623" y="394" width="10" height="60" rx="2"/>
+      <rect x="636" y="396" width="10" height="58" rx="2"/><rect x="649" y="394" width="10" height="60" rx="2"/>
+      <rect x="662" y="396" width="10" height="58" rx="2"/><rect x="675" y="394" width="10" height="60" rx="2"/>
+      <rect x="688" y="396" width="10" height="58" rx="2"/><rect x="701" y="394" width="10" height="60" rx="2"/>
+      <rect x="714" y="396" width="10" height="58" rx="2"/>
+     </g>
+    </g>
+
+    <!-- передняя грань -->
+    <rect x="520" y="390" width="220" height="470" rx="3" fill="#f3e7c9" stroke="#8e7d60" stroke-width="1.4"/>
+    <!-- мягкая текстура картона -->
+    <g opacity=".05" stroke="#9a8a6f" stroke-width=".5">
+     <line x1="520" y1="620" x2="740" y2="620"/><line x1="520" y1="660" x2="740" y2="660"/>
+     <line x1="520" y1="700" x2="740" y2="700"/><line x1="520" y1="740" x2="740" y2="740"/>
+     <line x1="520" y1="780" x2="740" y2="780"/><line x1="520" y1="820" x2="740" y2="820"/>
+    </g>
+
+    <!-- пустынная сцена: мягкий песочный градиент -->
+    <defs>
+     <linearGradient id="camelSandG" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f0ddb8" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#ecd8ae" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#e3ca97" stop-opacity=".9"/>
+     </linearGradient>
+    </defs>
+    <rect x="520" y="692" width="220" height="168" fill="url(#camelSandG)"/>
+    <path d="M520 800 C570 782, 615 790, 655 778 C695 766, 722 774, 740 768 L740 860 L520 860 Z" fill="#e2cca3" opacity=".45"/>
+    <path d="M520 828 C575 814, 622 820, 662 812 C702 804, 726 810, 740 806 L740 860 L520 860 Z" fill="#d9c596" opacity=".35"/>
+
+    <!-- тонкая пальма слева -->
+    <g stroke="#8a7658" stroke-width="1.3" stroke-linecap="round" fill="none" opacity=".7">
+     <path d="M529 774 C533 746, 537 722, 542 702"/>
+     <path d="M542 704 C535 699, 526 700, 519 706"/>
+     <path d="M542 704 C537 693, 530 686, 521 682"/>
+     <path d="M542 704 C542 692, 539 681, 534 673"/>
+     <path d="M542 704 C550 693, 559 689, 568 692"/>
+     <path d="M542 704 C551 703, 558 707, 561 714"/>
+    </g>
+
+    <!-- неконтрастная пирамида справа -->
+    <path d="M668 782 L716 730 L752 782 Z" fill="#e0cda2" opacity=".55"/>
+    <path d="M716 730 L731 782 L752 782 Z" fill="#d4bd8f" opacity=".35"/>
+    <path d="M648 782 L680 752 L708 782 Z" fill="#e8d7b0" opacity=".45"/>
+
+    <!-- верблюд: аккуратный силуэт одногорбого (влево) -->
+    <defs>
+     <filter id="camelShadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="1.6" stdDeviation="1.4" flood-color="#8a6c40" flood-opacity=".30"/>
+     </filter>
+    </defs>
+    <g id="camel-illustration" filter="url(#camelShadow)">
+     <!-- мягкая тень на песке -->
+     <ellipse cx="636" cy="793" rx="64" ry="5" fill="#8a6c40" opacity=".14" filter="url(#softBlur)"/>
+
+     <!-- ноги -->
+     <g fill="none" stroke="#d3a45c" stroke-width="8.5" stroke-linecap="round">
+      <path d="M614 746 C612 762, 612 776, 612 787"/>
+      <path d="M630 748 C629 763, 629 776, 629 787"/>
+      <path d="M660 748 C659 763, 659 776, 659 787"/>
+      <path d="M678 746 C677 762, 677 776, 677 787"/>
+     </g>
+     <!-- копыта -->
+     <g fill="#a97b3d">
+      <rect x="607" y="785" width="9" height="6" rx="2.5"/>
+      <rect x="625" y="785" width="9" height="6" rx="2.5"/>
+      <rect x="655" y="785" width="9" height="6" rx="2.5"/>
+      <rect x="673" y="785" width="9" height="6" rx="2.5"/>
+     </g>
+
+     <!-- тело с высоким горбом -->
+     <path d="M610 748
+              C608 738, 614 728, 626 726
+              C628 710, 640 692, 654 692
+              C668 692, 679 708, 680 724
+              C687 728, 691 736, 691 744
+              C691 750, 687 753, 681 754
+              L630 754
+              C620 754, 612 753, 610 748 Z"
+           fill="#d3a45c"/>
+
+     <!-- длинная шея -->
+     <path d="M624 736 C610 742, 598 732, 595 716 C592 704, 590 694, 586 688" fill="none" stroke="#d3a45c" stroke-width="10" stroke-linecap="round"/>
+
+     <!-- голова и морда (плавное продолжение шеи) -->
+     <g fill="#d3a45c">
+      <ellipse cx="586" cy="683" rx="7" ry="6.2"/>
+      <path d="M579 683 C573 679, 566 680, 564 684 C562 687, 564 690, 568 690 C573 690, 577 688, 580 685 Z"/>
+     </g>
+     <!-- глаз -->
+     <circle cx="586" cy="682.5" r=".9" fill="#3a2a18" opacity=".8"/>
+
+     <!-- хвост -->
+     <path d="M688 740 C696 742, 700 748, 699 756" fill="none" stroke="#8a6538" stroke-width="1.5" stroke-linecap="round"/>
+    </g>
+
+    <!-- линия крышки -->
+    <line x1="521.5" y1="448" x2="738.5" y2="448" stroke="#7f7463" stroke-opacity=".35" stroke-width="1.2"/>
+    <line x1="521.5" y1="452" x2="738.5" y2="452" stroke="#ffffff" stroke-opacity=".45" stroke-width="1"/>
+
+    <!-- крышка -->
+    <g id="pack-camel-lid">
+     <path d="M520 390 L552 372 L772 372 L740 390 Z" fill="#efe3c8" stroke="#b9aa8d" stroke-width="1"/>
+     <path d="M552 372 L552 390" stroke="#b9aa8d" stroke-width="1" opacity=".7"/>
+     <path d="M740 390 L772 372" stroke="#b9aa8d" stroke-width="1" opacity=".7"/>
+     <path d="M536 390 L560 378 L748 378 L732 390 Z" fill="#ddd0b8" opacity=".75"/>
+     <rect x="520" y="390" width="220" height="58" rx="3" fill="#f2e6c8" stroke="#8f7f63" stroke-width="1.2"/>
+     <text x="630" y="428" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="10.5" fill="#6f6758" letter-spacing="1.6" textLength="168" lengthAdjust="spacingAndGlyphs">TURKISH &amp; DOMESTIC BLEND</text>
+     <line x1="521.5" y1="448" x2="738.5" y2="448" stroke="#7f7463" stroke-opacity=".35" stroke-width="1.2"/>
+     <line x1="521.5" y1="452" x2="738.5" y2="452" stroke="#ffffff" stroke-opacity=".45" stroke-width="1"/>
+     <rect x="520" y="390" width="220" height="58" rx="3" fill="url(#packFaceShade)" opacity=".22"/>
+    </g>
+
+    <!-- надписи (поверх шва, чтобы не обрезались) -->
+    <text x="630" y="470" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="12" fill="#7a6f5b" letter-spacing="2.8">SINCE 1913</text>
+
+    <!-- CAMEL: прямая надпись по центру -->
+    <text x="630" y="540" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="56" fill="#6f96ab" stroke="#2f4654" stroke-width="1.25" letter-spacing="2" textLength="184" lengthAdjust="spacingAndGlyphs" paint-order="stroke fill">CAMEL</text>
+
+    <text x="630" y="568" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="18" fill="#56798d" letter-spacing="6" textLength="124" lengthAdjust="spacingAndGlyphs">FILTERS</text>
+
+    <!-- блики/тени пачки -->
+    <rect x="520" y="390" width="220" height="470" rx="3" fill="url(#packFaceShade)" opacity=".35"/>
+    <path d="M524 392 L560 392 L548 858 L524 858 Z" fill="#ffffff" opacity=".10"/>
+    <path d="M700 392 L738 392 L738 858 L718 858 Z" fill="#000" opacity=".06"/>
+    <!-- финиш: зерно картона, острые блики и глубина сгиба -->
+    <rect x="520" y="390" width="220" height="470" rx="3" fill="url(#cardGrain)"/>
+    <rect x="521" y="452" width="218" height="7" fill="#000" opacity=".06"/>
+    <path d="M521.6 858.4 L521.6 391.6 L738.6 391.6" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1"/>
+    <path d="M738.4 391.6 L738.4 858.4 L521.6 858.4" fill="none" stroke="#000000" stroke-opacity=".24" stroke-width="1"/>
+    <rect x="520" y="390" width="220" height="470" rx="3" fill="none" stroke="#000" stroke-opacity=".16" stroke-width="1"/>
+   </g>
+  </g>
+  <g id="pack-chapman" data-pack-id="chapman-brown" style="display:none" transform="translate(-20 -55) translate(648 623) scale(1.2) translate(-648 -623)">
+   <ellipse cx="648" cy="862" rx="136" ry="12" fill="#000" opacity=".4" filter="url(#softBlur)"/>
+
+   <!-- боковая грань -->
+   <path d="M740 404 L772 424 L772 846 L740 860 Z" fill="#efe9dd" stroke="#c9c2b4" stroke-width="1"/>
+   <path d="M772 424 L772 846" stroke="#000" stroke-opacity=".14" stroke-width="1"/>
+   <rect x="745" y="432" width="23" height="396" fill="#3a2113" stroke="#1c1008" stroke-width=".8"/>
+   <g fill="#d9cdb6" opacity=".55">
+    <rect x="753" y="446" width="7" height="1.4"/>
+    <rect x="753" y="452" width="7" height="1.4"/>
+    <rect x="753" y="458" width="5" height="1.4"/>
+    <rect x="753" y="770" width="7" height="1.4"/>
+    <rect x="753" y="776" width="6" height="1.4"/>
+   </g>
+
+   <!-- внутренняя часть пачки -->
+   <g id="pack-chapman-inner">
+    <rect x="524" y="404" width="212" height="60" rx="2" fill="#2e1a0d" stroke="#1c1008" stroke-width="1"/>
+    <g fill="#d8c9a8" stroke="#a8977a" stroke-width=".8">
+     <rect x="532" y="396" width="10" height="58" rx="2"/><rect x="545" y="394" width="10" height="60" rx="2"/>
+     <rect x="558" y="396" width="10" height="58" rx="2"/><rect x="571" y="394" width="10" height="60" rx="2"/>
+     <rect x="584" y="396" width="10" height="58" rx="2"/><rect x="597" y="394" width="10" height="60" rx="2"/>
+     <rect x="610" y="396" width="10" height="58" rx="2"/><rect x="623" y="394" width="10" height="60" rx="2"/>
+     <rect x="636" y="396" width="10" height="58" rx="2"/><rect x="649" y="394" width="10" height="60" rx="2"/>
+     <rect x="662" y="396" width="10" height="58" rx="2"/><rect x="675" y="394" width="10" height="60" rx="2"/>
+     <rect x="688" y="396" width="10" height="58" rx="2"/><rect x="701" y="394" width="10" height="60" rx="2"/>
+     <rect x="714" y="396" width="10" height="58" rx="2"/>
+    </g>
+   </g>
+
+   <!-- передняя грань -->
+   <rect x="520" y="390" width="220" height="470" rx="3" fill="url(#chapBrownG)" stroke="#1c1008" stroke-width="1.4"/>
+
+   <!-- фактурный верх с золотой фольгой -->
+   <g clip-path="url(#chapTopClip)">
+    <rect x="520" y="366" width="220" height="224" fill="#3a2113"/>
+    <rect x="520" y="366" width="220" height="224" fill="url(#chapFoilG)"/>
+    <rect x="520" y="366" width="220" height="224" fill="url(#chapFoil2G)"/>
+    <rect x="520" y="366" width="220" height="224" fill="url(#chapSparkle)"/>
+    <circle cx="596" cy="452" r="52" fill="url(#chapFoilG)" opacity=".55"/>
+    <circle cx="676" cy="500" r="34" fill="url(#chapFoil2G)" opacity=".6"/>
+    <circle cx="640" cy="420" r="26" fill="url(#chapFoilG)" opacity=".4"/>
+   </g>
+
+   <!-- белая рамка -->
+   <rect x="523.5" y="393.5" width="213" height="463" rx="2" fill="none" stroke="#f0eadf" stroke-width="2.2"/>
+
+   <!-- разделитель -->
+   <line x1="523" y1="590" x2="737" y2="590" stroke="#e9dfcc" stroke-width="1.2" opacity=".75"/>
+   <line x1="523" y1="593" x2="737" y2="593" stroke="#1c1008" stroke-width="1" opacity=".45"/>
+
+   <!-- нижняя шоколадная часть -->
+   <rect x="520" y="590" width="220" height="270" fill="url(#chapLowerG)"/>
+
+   <!-- CHAPMAN с тенью -->
+   <text x="630" y="669.5" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="36" fill="#1a0d05" opacity=".55" letter-spacing="1.5" textLength="150" lengthAdjust="spacingAndGlyphs">CHAPMAN</text>
+   <text x="629" y="668" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="36" fill="#f3ecdd" letter-spacing="1.5" textLength="150" lengthAdjust="spacingAndGlyphs">CHAPMAN</text>
+   <!-- завитки по бокам -->
+   <g fill="none" stroke="#e9dfcc" stroke-width=".8" opacity=".7">
+    <path d="M544 660 C550 654 556 656 558 662 C554 662 550 662 548 658"/>
+    <path d="M714 660 C708 654 702 656 700 662 C704 662 708 662 710 658"/>
+   </g>
+
+   <!-- БРАУН справа -->
+   <text x="714" y="707" text-anchor="end" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="13" fill="#f3ecdd" letter-spacing="1">БРАУН</text>
+   <line x1="672" y1="712" x2="714" y2="712" stroke="#c9a35a" stroke-width=".7" opacity=".8"/>
+
+   <!-- винтажная марка слева -->
+   <g id="chap-stamp">
+    <rect x="534" y="694" width="66" height="84" rx="1" fill="#efe9da" stroke="#b9ad96" stroke-width=".8"/>
+    <rect x="537.5" y="697.5" width="59" height="77" fill="none" stroke="#8a7c62" stroke-width=".5"/>
+    <!-- сценка -->
+    <g stroke="#3a3026" fill="none" stroke-width=".7" stroke-linecap="round">
+     <line x1="541" y1="746" x2="593" y2="746"/>
+     <path d="M546 746 L552 734 L558 746 Z"/>
+     <path d="M552 746 L552 738"/>
+     <path d="M560 746 L566 728 L572 746 Z"/>
+     <path d="M566 746 L566 733"/>
+     <path d="M576 746 C576 738 574 736 570 734 M576 746 C577 738 580 736 583 734"/>
+     <path d="M544 752 C552 749 560 751 568 750 C576 749 584 751 592 749"/>
+    </g>
+    <g fill="#6a5a44" opacity=".8">
+     <rect x="542" y="757" width="50" height="1"/>
+     <rect x="542" y="761" width="44" height="1"/>
+     <rect x="542" y="765" width="48" height="1"/>
+     <rect x="542" y="769" width="30" height="1"/>
+    </g>
+   </g>
+
+   <!-- золотая роспись справа -->
+   <g fill="none" stroke="#c9a35a" stroke-width=".8" opacity=".85" stroke-linecap="round">
+    <path d="M646 700 C654 694 662 704 670 698 C678 692 686 702 694 696 C702 690 710 700 718 694"/>
+    <path d="M646 712 C654 706 662 716 670 710 C678 704 686 714 694 708 C702 702 710 712 718 706"/>
+    <path d="M650 726 C658 720 666 730 674 724 C682 718 690 728 698 722"/>
+    <path d="M652 748 C660 740 668 752 677 744 C686 736 694 748 703 740 C708 736 712 738 715 742"/>
+    <path d="M668 760 C676 754 684 762 692 756"/>
+    <path d="M700 766 C704 762 710 764 712 768 C710 771 706 770 704 767"/>
+   </g>
+
+   <!-- низ -->
+   <text x="630" y="842" text-anchor="middle" font-family="Arial,'Helvetica Neue',sans-serif" font-weight="700" font-size="8" fill="#e9dfcc" letter-spacing="1.6" textLength="150" lengthAdjust="spacingAndGlyphs">СИГАРЕТЫ С ФИЛЬТРОМ</text>
+
+   <!-- крышка -->
+   <g id="pack-chapman-lid">
+    <path d="M520 390 L552 372 L772 372 L740 390 Z" fill="#4a2c18" stroke="#2a180d" stroke-width="1"/>
+    <path d="M552 372 L552 390" stroke="#2a180d" stroke-width="1" opacity=".7"/>
+    <path d="M740 390 L772 372" stroke="#2a180d" stroke-width="1" opacity=".7"/>
+    <path d="M536 390 L560 378 L748 378 L732 390 Z" fill="#3a2113" opacity=".85"/>
+    <g clip-path="url(#chapTopClip)">
+     <rect x="520" y="390" width="220" height="58" fill="#3a2113"/>
+     <rect x="520" y="390" width="220" height="58" fill="url(#chapFoilG)"/>
+     <rect x="520" y="390" width="220" height="58" fill="url(#chapFoil2G)"/>
+     <rect x="520" y="390" width="220" height="58" fill="url(#chapSparkle)"/>
+    </g>
+    <rect x="520" y="390" width="220" height="58" rx="3" fill="none" stroke="#f0eadf" stroke-width="2.2" opacity=".9"/>
+    <line x1="521.5" y1="448" x2="738.5" y2="448" stroke="#1c1008" stroke-opacity=".5" stroke-width="1.2"/>
+    <line x1="521.5" y1="452" x2="738.5" y2="452" stroke="#f0eadf" stroke-opacity=".35" stroke-width="1"/>
+    <rect x="520" y="390" width="220" height="58" rx="3" fill="url(#packFaceShade)" opacity=".3"/>
+   </g>
+
+   <!-- финиш: зерно картона, острые блики и глубина сгиба -->
+   <rect x="520" y="390" width="220" height="470" rx="3" fill="url(#cardGrain)"/>
+   <rect x="521" y="452" width="218" height="7" fill="#000" opacity=".07"/>
+   <path d="M521.6 858.4 L521.6 391.6 L738.6 391.6" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1"/>
+   <path d="M738.4 391.6 L738.4 858.4 L521.6 858.4" fill="none" stroke="#000000" stroke-opacity=".28" stroke-width="1"/>
+   <rect x="520" y="390" width="220" height="470" rx="3" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="1"/>
+  </g>
+  <g id="pack-chesterfield" data-pack-id="chesterfield-aroma" style="display:none" transform="translate(-20 -55) translate(648 623) scale(1.2) translate(-648 -623)">
+   <ellipse cx="648" cy="862" rx="136" ry="12" fill="#000" opacity=".4" filter="url(#softBlur)"/>
+
+   <!-- боковая грань -->
+   <path d="M740 404 L772 424 L772 846 L740 860 Z" fill="#efe9dd" stroke="#c9c2b4" stroke-width="1"/>
+   <path d="M772 424 L772 846" stroke="#000" stroke-opacity=".14" stroke-width="1"/>
+   <rect x="745" y="432" width="23" height="396" fill="#3a2113" stroke="#1c1008" stroke-width=".8"/>
+   <g fill="#d9cdb6" opacity=".55">
+    <rect x="753" y="446" width="7" height="1.4"/>
+    <rect x="753" y="452" width="7" height="1.4"/>
+    <rect x="753" y="458" width="5" height="1.4"/>
+    <rect x="753" y="770" width="7" height="1.4"/>
+    <rect x="753" y="776" width="6" height="1.4"/>
+   </g>
+
+   <!-- внутренняя часть пачки -->
+   <g id="pack-chesterfield-inner">
+    <rect x="524" y="404" width="212" height="60" rx="2" fill="#2e1a0d" stroke="#1c1008" stroke-width="1"/>
+    <g fill="#d8c9a8" stroke="#a8977a" stroke-width=".8">
+     <rect x="532" y="396" width="10" height="58" rx="2"/><rect x="545" y="394" width="10" height="60" rx="2"/>
+     <rect x="558" y="396" width="10" height="58" rx="2"/><rect x="571" y="394" width="10" height="60" rx="2"/>
+     <rect x="584" y="396" width="10" height="58" rx="2"/><rect x="597" y="394" width="10" height="60" rx="2"/>
+     <rect x="610" y="396" width="10" height="58" rx="2"/><rect x="623" y="394" width="10" height="60" rx="2"/>
+     <rect x="636" y="396" width="10" height="58" rx="2"/><rect x="649" y="394" width="10" height="60" rx="2"/>
+     <rect x="662" y="396" width="10" height="58" rx="2"/><rect x="675" y="394" width="10" height="60" rx="2"/>
+     <rect x="688" y="396" width="10" height="58" rx="2"/><rect x="701" y="394" width="10" height="60" rx="2"/>
+     <rect x="714" y="396" width="10" height="58" rx="2"/>
+    </g>
+   </g>
+
+   <!-- передняя грань: кремовая основа -->
+   <rect x="520" y="390" width="220" height="470" rx="3" fill="#f1e7d2" stroke="#2a1c10" stroke-width="1.4"/>
+   <rect x="520" y="556" width="220" height="150" fill="url(#chestCreamG)"/>
+
+   <!-- верхняя фольга -->
+   <g clip-path="url(#chestFoilClip)">
+    <rect x="520" y="366" width="220" height="190" fill="#3b2a22"/>
+    <rect x="520" y="366" width="220" height="190" fill="url(#chestFoilG)"/>
+    <rect x="520" y="366" width="220" height="190" fill="url(#chestFoil2G)"/>
+    <rect x="520" y="366" width="220" height="190" fill="url(#chestSparkle)"/>
+    <ellipse cx="596" cy="448" rx="54" ry="40" fill="url(#chestFoil2G)" opacity=".7"/>
+    <ellipse cx="676" cy="500" rx="30" ry="22" fill="url(#chestFoilG)" opacity=".55"/>
+    <ellipse cx="560" cy="520" rx="26" ry="18" fill="url(#chestFoil2G)" opacity=".5"/>
+   </g>
+   <line x1="521" y1="556" x2="739" y2="556" stroke="#8a6a45" stroke-width="1" opacity=".55"/>
+
+   <!-- логотип Chesterfield -->
+   <text x="631" y="653" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-weight="700" font-size="44" fill="#2a1a0c" opacity=".45" transform="rotate(-5 631 653)" textLength="196" lengthAdjust="spacingAndGlyphs">Chesterfield</text>
+   <text x="630" y="650" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-weight="700" font-size="44" fill="url(#chestGoldG)" stroke="#6a4a1c" stroke-width=".7" paint-order="stroke fill" transform="rotate(-5 630 650)" textLength="196" lengthAdjust="spacingAndGlyphs">Chesterfield</text>
+
+   <!-- нижняя скошенная часть -->
+   <path d="M520 706 L740 676 L740 860 L520 860 Z" fill="url(#chestBrownG)"/>
+   <path d="M520 706 L740 676" stroke="#c9a35a" stroke-width="1.1" opacity=".75"/>
+   <path d="M520 711 L740 681" stroke="#1a0d05" stroke-width="1" opacity=".5"/>
+
+   <!-- AROMA / BROWN -->
+   <text x="556" y="742" font-family="Georgia,'Times New Roman',serif" font-size="10" fill="#d9b86a" letter-spacing="1.6">AROMA</text>
+   <text x="556" y="758" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="13" fill="#f3ecdd" letter-spacing="1.2">BROWN</text>
+   <g fill="none" stroke="#c9a35a" stroke-width=".7" opacity=".8">
+    <path d="M542 736 C548 730 554 732 556 738"/>
+    <path d="M542 748 C548 742 554 744 556 750"/>
+   </g>
+
+   <!-- SINCE 1896 -->
+   <text x="724" y="726" text-anchor="end" font-family="Georgia,'Times New Roman',serif" font-size="8.5" fill="#d9b86a" letter-spacing="1.4">SINCE</text>
+   <text x="724" y="736" text-anchor="end" font-family="Georgia,'Times New Roman',serif" font-size="8.5" fill="#d9b86a" letter-spacing="1.4">1896</text>
+
+   <!-- корона -->
+   <g id="chest-crown" fill="url(#chestGoldG)" stroke="#6a4a1c" stroke-width=".4">
+    <path d="M690 760 L690 750 L694 754 L697 745 L700 754 L704 747 L706 760 Z"/>
+    <rect x="690" y="761" width="16" height="1.6" rx=".8"/>
+    <circle cx="697" cy="743.5" r="1.1"/>
+   </g>
+
+   <!-- FILTER CIGARETTES -->
+   <text x="724" y="774" text-anchor="end" font-family="Georgia,'Times New Roman',serif" font-size="7.5" fill="#d9b86a" letter-spacing="1.1">FILTER</text>
+   <text x="724" y="784" text-anchor="end" font-family="Georgia,'Times New Roman',serif" font-size="7.5" fill="#d9b86a" letter-spacing="1.1">CIGARETTES</text>
+
+   <!-- лента 20 CIGARETTES -->
+   <g id="chest-ribbon">
+    <path d="M562 826 L698 826 L690 846 L570 846 Z" fill="#3a2010" stroke="#c9a35a" stroke-width=".8"/>
+    <path d="M562 826 L554 831 L562 836 Z" fill="#3a2010" stroke="#c9a35a" stroke-width=".6"/>
+    <path d="M698 826 L706 831 L698 836 Z" fill="#3a2010" stroke="#c9a35a" stroke-width=".6"/>
+    <text x="630" y="840" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="8" fill="#e9d9b0" letter-spacing="1.4" textLength="112" lengthAdjust="spacingAndGlyphs">20 CIGARETTES</text>
+   </g>
+
+   <!-- крышка -->
+   <g id="pack-chesterfield-lid">
+    <path d="M520 390 L552 372 L772 372 L740 390 Z" fill="#4a3328" stroke="#2a1a10" stroke-width="1"/>
+    <path d="M552 372 L552 390" stroke="#2a1a10" stroke-width="1" opacity=".7"/>
+    <path d="M740 390 L772 372" stroke="#2a1a10" stroke-width="1" opacity=".7"/>
+    <path d="M536 390 L560 378 L748 378 L732 390 Z" fill="#3b2a22" opacity=".85"/>
+    <g clip-path="url(#chestFoilClip)">
+     <rect x="520" y="390" width="220" height="58" fill="#3b2a22"/>
+     <rect x="520" y="390" width="220" height="58" fill="url(#chestFoilG)"/>
+     <rect x="520" y="390" width="220" height="58" fill="url(#chestFoil2G)"/>
+     <rect x="520" y="390" width="220" height="58" fill="url(#chestSparkle)"/>
+    </g>
+    <line x1="521.5" y1="448" x2="738.5" y2="448" stroke="#1c1008" stroke-opacity=".5" stroke-width="1.2"/>
+    <line x1="521.5" y1="452" x2="738.5" y2="452" stroke="#efe9dd" stroke-opacity=".3" stroke-width="1"/>
+    <rect x="520" y="390" width="220" height="58" rx="3" fill="url(#packFaceShade)" opacity=".3"/>
+   </g>
+
+   <!-- финиш -->
+   <rect x="520" y="390" width="220" height="470" rx="3" fill="url(#cardGrain)"/>
+   <rect x="521" y="452" width="218" height="7" fill="#000" opacity=".07"/>
+   <path d="M521.6 858.4 L521.6 391.6 L738.6 391.6" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="1"/>
+   <path d="M738.4 391.6 L738.4 858.4 L521.6 858.4" fill="none" stroke="#000000" stroke-opacity=".28" stroke-width="1"/>
+   <rect x="520" y="390" width="220" height="470" rx="3" fill="none" stroke="#000" stroke-opacity=".2" stroke-width="1"/>
+  </g>
+
+
+
+  <!-- свечение от тления (мягкое, позиция обновляется из JS) -->
+  <circle id="glow" cx="352" cy="471" r="220" fill="url(#glowG)" style="mix-blend-mode:screen" opacity="0"/>
+
+  <!-- вспышка зажигалки -->
+  <circle id="flash" cx="350" cy="475" r="55" fill="url(#flashG)" style="mix-blend-mode:screen"/>
+
+  <!-- ЗАЖИГАЛКА (переключаемая: металлическая / пластиковая) -->
+  <g transform="translate(300 300) rotate(28)">
+   <g id="lighter" class="lighter-unit">
+    <!-- тень -->
+    <ellipse cx="2" cy="180" rx="36" ry="7" fill="#000" opacity=".28" filter="url(#softBlur)"/>
+
+    <!-- корпус -->
+    <g id="lighter-body">
+     <rect id="lighter-body-fill" x="-32" y="42" width="64" height="132" rx="10" fill="url(#lighterBody)" stroke="#6d7075" stroke-width="1"/>
+     <rect id="lighter-body-sheen" x="-32" y="42" width="64" height="132" rx="10" fill="url(#lighterMetalVert)" opacity=".35"/>
+     <rect id="lighter-body-inner" x="-28" y="46" width="56" height="124" rx="8" fill="none" stroke="#f3f4f6" stroke-opacity=".22" stroke-width="1"/>
+     <!-- блики / тени / фактура -->
+     <rect x="-24" y="50" width="8" height="116" rx="3" fill="#ffffff" opacity=".18"/>
+     <rect x="16" y="52" width="5" height="112" rx="2" fill="#000" opacity=".10"/>
+     <g id="lighter-metal-texture" stroke="#7a7d82" stroke-opacity=".18" stroke-width=".6">
+      <line x1="-18" y1="58" x2="18" y2="58"/><line x1="-18" y1="66" x2="18" y2="66"/><line x1="-18" y1="74" x2="18" y2="74"/>
+      <line x1="-18" y1="82" x2="18" y2="82"/><line x1="-18" y1="90" x2="18" y2="90"/><line x1="-18" y1="98" x2="18" y2="98"/>
+      <line x1="-18" y1="122" x2="18" y2="122"/><line x1="-18" y1="130" x2="18" y2="130"/><line x1="-18" y1="138" x2="18" y2="138"/>
+      <line x1="-18" y1="146" x2="18" y2="146"/><line x1="-18" y1="154" x2="18" y2="154"/><line x1="-18" y1="162" x2="18" y2="162"/>
+     </g>
+     <!-- пластиковая деталь (видна в режиме plastic) -->
+     <g id="lighter-plastic-details" opacity="0">
+      <path d="M-26 122 C-10 132, 10 132, 26 122 L26 160 C10 170, -10 170, -26 160 Z" fill="#000" opacity=".08"/>
+      <rect x="-12" y="140" width="24" height="18" rx="5" fill="#000" opacity=".10" stroke="#000" stroke-opacity=".12"/>
+     </g>
+     <!-- шов -->
+     <line x1="-32" y1="108" x2="32" y2="108" stroke="#5f6267" stroke-opacity=".35" stroke-width="1"/>
+     <line x1="-32" y1="110" x2="32" y2="110" stroke="#ffffff" stroke-opacity=".18" stroke-width="1"/>
+     <!-- петли крышки -->
+     <path d="M-24 42 C-24 30, -12 24, 0 24 C12 24, 24 30, 24 42" fill="none" stroke="#8a8d92" stroke-width="2.2"/>
+     <rect x="-28" y="40" width="8" height="10" rx="2" fill="#9fa2a7" stroke="#7e8186" stroke-width=".8"/>
+     <rect x="20" y="40" width="8" height="10" rx="2" fill="#9fa2a7" stroke="#7e8186" stroke-width=".8"/>
+    </g>
+
+    <!-- верхний механизм -->
+    <g id="lighter-top">
+     <rect id="lighter-top-fill" x="-26" y="24" width="52" height="20" rx="3" fill="url(#lighterBodyDark)" stroke="#7a7d82" stroke-width="1"/>
+     <rect x="-22" y="28" width="44" height="12" rx="2" fill="#8f9297" stroke="#6f7277" stroke-width=".8"/>
+     <!-- отверстия экрана -->
+     <g fill="#5b5e63">
+      <circle cx="-14" cy="34" r="1.2"/><circle cx="-8" cy="34" r="1.2"/><circle cx="-2" cy="34" r="1.2"/>
+      <circle cx="-11" cy="30" r="1.1"/><circle cx="-5" cy="30" r="1.1"/>
+     </g>
+     <!-- колёсико -->
+     <g id="lighter-wheel">
+      <rect x="8" y="22" width="14" height="22" rx="4" fill="#b8bcc2" stroke="#7f8287" stroke-width=".9"/>
+      <g stroke="#6f7277" stroke-width=".7">
+       <line x1="8" y1="25" x2="22" y2="25"/><line x1="8" y1="28" x2="22" y2="28"/><line x1="8" y1="31" x2="22" y2="31"/>
+       <line x1="8" y1="34" x2="22" y2="34"/><line x1="8" y1="37" x2="22" y2="37"/><line x1="8" y1="40" x2="22" y2="40"/>
+      </g>
+      <rect x="10" y="24" width="2" height="18" rx="1" fill="#ffffff" opacity=".25"/>
+     </g>
+     <!-- фитиль -->
+     <rect x="-10" y="10" width="4" height="18" rx="1" fill="#d8d2c8" stroke="#9a958f" stroke-width=".6"/>
+     <rect x="-10" y="10" width="4" height="5" rx="1" fill="#5a5855"/>
+     <path d="M-8 10 C-10 7, -6 5, -8 2" fill="none" stroke="#7a7772" stroke-width=".8"/>
+    </g>
+
+    <!-- пламя -->
+    <g id="flame" class="lighter-flame">
+     <ellipse cx="-8" cy="8" rx="18" ry="16" fill="url(#flameGlowG)" opacity=".9"/>
+     <path d="M-8 14C-20 4 -18 -16 -8 -48C2 -16 4 4 -8 14Z" fill="url(#flameG)"/>
+     <path d="M-8 10C-14 2 -13 -10 -8 -28C-3 -10 -2 2 -8 10Z" fill="#fff3cf" opacity=".95"/>
+     <path d="M-8 8C-11 4 -10 -3 -8 -12C-6 -3 -5 4 -8 8Z" fill="#fffaf0" opacity=".9"/>
+    </g>
+
+    <!-- крышка (откидывается) -->
+    <g id="lid" class="lighter-lid">
+     <rect id="lighter-lid-fill" x="-32" y="0" width="64" height="42" rx="10" fill="url(#lighterLidGrad)" stroke="#7a7d82" stroke-width="1"/>
+     <rect id="lighter-lid-sheen" x="-32" y="0" width="64" height="42" rx="10" fill="url(#lighterMetalVert)" opacity=".35"/>
+     <rect x="-28" y="4" width="56" height="34" rx="8" fill="none" stroke="#f3f4f6" stroke-opacity=".22" stroke-width="1"/>
+     <rect x="-24" y="6" width="8" height="28" rx="3" fill="#ffffff" opacity=".16"/>
+     <rect x="16" y="8" width="5" height="24" rx="2" fill="#000" opacity=".10"/>
+     <line x1="-20" y1="30" x2="20" y2="30" stroke="#6b6e73" stroke-opacity=".3" stroke-width="1"/>
+    </g>
+   </g>
+
+   <!-- БЕНЗИНОВАЯ: Last Manner (окопная) -->
+   <g id="lighter-last-manner" class="lighter-unit petrol" style="display:none">
+    <ellipse cx="2" cy="180" rx="30" ry="6" fill="#000" opacity=".28" filter="url(#softBlur)"/>
+
+    <!-- корпус -->
+    <g id="lm-body">
+     <rect x="-26" y="40" width="52" height="134" rx="5" fill="url(#lmBodyG)" stroke="#0e0f11" stroke-width="1"/>
+     <rect x="-26" y="40" width="52" height="134" rx="5" fill="url(#lmTex)" opacity=".55"/>
+     <rect x="-22" y="44" width="44" height="126" rx="4" fill="none" stroke="#b9bcc2" stroke-opacity=".14" stroke-width="1"/>
+     <!-- оттиск внизу -->
+     <text x="0" y="162" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="4.2" letter-spacing="1.2" fill="#aeb1b6" opacity=".4">LAST MANNER</text>
+     <rect x="-18" y="167" width="36" height="3" rx="1.5" fill="#aeb1b6" opacity=".12"/>
+    </g>
+
+    <!-- верхний механизм -->
+    <g id="lm-mech">
+     <rect x="-20" y="30" width="40" height="12" rx="3" fill="#2c2e33" stroke="#7d8087" stroke-width=".8"/>
+     <!-- колёсико -->
+     <g id="lm-wheel">
+      <rect x="3" y="23" width="19" height="10" rx="4.5" fill="#9ba0a8" stroke="#5f6268" stroke-width=".7"/>
+      <g stroke="#5f6268" stroke-width=".5">
+       <line x1="6" y1="24" x2="6" y2="32"/><line x1="9" y1="24" x2="9" y2="32"/><line x1="12" y1="24" x2="12" y2="32"/><line x1="15" y1="24" x2="15" y2="32"/><line x1="18" y1="24" x2="18" y2="32"/>
+      </g>
+      <rect x="5" y="25" width="1.6" height="6" rx=".8" fill="#ffffff" opacity=".3"/>
+     </g>
+     <!-- фитиль + латунный акцент -->
+     <rect x="-9" y="13" width="5" height="19" rx="1" fill="#d8d2c8" stroke="#8f8a84" stroke-width=".5"/>
+     <rect x="-10.5" y="23" width="8" height="8" rx="2" fill="url(#lmBrassG)" stroke="#6d511d" stroke-width=".5"/>
+     <!-- шарнирный механизм -->
+     <path d="M-20 30 C-27 24, -25 13, -16 9" fill="none" stroke="#8b8f96" stroke-width="2.4" stroke-linecap="round"/>
+     <circle cx="-15" cy="9" r="3.4" fill="#3a3d42" stroke="#9a9ea5" stroke-width=".8"/>
+     <circle cx="-15" cy="9" r="1.1" fill="#c8ccd2"/>
+    </g>
+
+    <!-- пламя бензиновой: крупное и объёмное -->
+    <g class="lighter-flame petrol-flame">
+     <ellipse class="glow" cx="0" cy="8" rx="30" ry="20" fill="url(#petrolGlowG)"/>
+     <path class="tongue outer" d="M0 26 C-20 6, -18 -32, 0 -72 C18 -32, 20 6, 0 26 Z" fill="url(#petrolFlameG)"/>
+     <path class="tongue mid" d="M0 20 C-11 2, -10 -24, 0 -48 C10 -24, 11 2, 0 20 Z" fill="url(#petrolFlameInnerG)"/>
+     <path class="tongue core" d="M0 14 C-5 2, -4 -12, 0 -28 C4 -12, 5 2, 0 14 Z" fill="url(#petrolCoreG)"/>
+    </g>
+
+    <!-- крышка -->
+    <g id="lm-lid" class="lighter-lid">
+     <rect x="-26" y="16" width="52" height="26" rx="5" fill="url(#lmBodyG)" stroke="#0e0f11" stroke-width="1"/>
+     <rect x="-26" y="16" width="52" height="26" rx="5" fill="url(#lmTex)" opacity=".55"/>
+     <rect x="-22" y="19" width="44" height="20" rx="4" fill="none" stroke="#b9bcc2" stroke-opacity=".14" stroke-width="1"/>
+     <rect x="-26" y="38" width="52" height="4" fill="#000" opacity=".25"/>
+    </g>
+   </g>
+
+   <!-- БЕНЗИНОВАЯ: Zippo Jack Daniel's -->
+   <g id="lighter-zippo" class="lighter-unit petrol" style="display:none">
+    <ellipse cx="2" cy="180" rx="32" ry="6" fill="#000" opacity=".28" filter="url(#softBlur)"/>
+
+    <!-- вставка (видна при открытой крышке) -->
+    <g id="zp-insert">
+     <rect x="-21" y="86" width="42" height="14" rx="2" fill="#3a3d42" stroke="#6d7075" stroke-width=".8"/>
+     <rect x="-8" y="82" width="16" height="10" rx="2" fill="#2a2c30" stroke="#777b81" stroke-width=".7"/>
+     <rect x="-1.5" y="78" width="3" height="8" rx="1" fill="#d8d2c8"/>
+    </g>
+
+    <!-- корпус -->
+    <g id="zp-body">
+     <rect x="-30" y="94" width="60" height="80" rx="4" fill="url(#zpBrassG)" stroke="#6b4f1e" stroke-width="1"/>
+     <rect x="-30" y="94" width="60" height="80" rx="4" fill="none" stroke="#f7e9b8" stroke-opacity=".28" stroke-width=".8"/>
+     <!-- тёмная рельефная накладка -->
+     <rect x="-23" y="100" width="46" height="68" rx="3" fill="url(#zpPlateG)" stroke="#c9a34d" stroke-width=".9"/>
+     <rect x="-20" y="103" width="40" height="62" rx="2" fill="none" stroke="#c9a34d" stroke-opacity=".55" stroke-width=".5"/>
+     <!-- угловые завитки -->
+     <g fill="none" stroke="#c9a34d" stroke-opacity=".6" stroke-width=".6">
+      <path d="M-20 107 C-16 107 -15 111 -18 113"/>
+      <path d="M20 107 C16 107 15 111 18 113"/>
+      <path d="M-20 161 C-16 161 -15 157 -18 155"/>
+      <path d="M20 161 C16 161 15 157 18 155"/>
+     </g>
+     <!-- тексты -->
+     <text x="0" y="117" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="5.8" fill="#d8b866" textLength="36" lengthAdjust="spacingAndGlyphs">JACK DANIEL'S</text>
+     <ellipse cx="0" cy="133" rx="13.5" ry="8" fill="none" stroke="#c9a34d" stroke-width=".8"/>
+     <text x="0" y="131" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="4.2" fill="#d8b866">Old No.</text>
+     <text x="0" y="137" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="5.6" fill="#e6c878">7</text>
+     <text x="0" y="141.5" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="3.2" letter-spacing=".9" fill="#c9a34d">BRAND</text>
+     <text x="0" y="153" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-style="italic" font-weight="700" font-size="6.6" fill="#d8b866" textLength="32" lengthAdjust="spacingAndGlyphs">Tennessee</text>
+     <text x="0" y="162" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="5.6" letter-spacing="1.1" fill="#d8b866" textLength="28" lengthAdjust="spacingAndGlyphs">WHISKEY</text>
+     <!-- низ корпуса -->
+     <rect x="-30" y="170" width="60" height="4" rx="2" fill="#000" opacity=".18"/>
+    </g>
+
+    <!-- петля слева -->
+    <rect x="-33" y="94" width="7" height="6" rx="2" fill="#d9b45e" stroke="#6b4f1e" stroke-width=".5"/>
+    <rect x="-33" y="108" width="7" height="6" rx="2" fill="#d9b45e" stroke="#6b4f1e" stroke-width=".5"/>
+
+    <!-- пламя бензиновой: крупное и объёмное -->
+    <g class="lighter-flame petrol-flame">
+     <ellipse class="glow" cx="0" cy="72" rx="30" ry="20" fill="url(#petrolGlowG)"/>
+     <path class="tongue outer" d="M0 92 C-20 72, -18 34, 0 -6 C18 34, 20 72, 0 92 Z" fill="url(#petrolFlameG)"/>
+     <path class="tongue mid" d="M0 86 C-11 68, -10 42, 0 18 C10 42, 11 68, 0 86 Z" fill="url(#petrolFlameInnerG)"/>
+     <path class="tongue core" d="M0 80 C-5 68, -4 54, 0 38 C4 54, 5 68, 0 80 Z" fill="url(#petrolCoreG)"/>
+    </g>
+
+    <!-- крышка -->
+    <g id="zp-lid" class="lighter-lid">
+     <rect x="-30" y="48" width="60" height="47" rx="4" fill="url(#zpBrassG)" stroke="#6b4f1e" stroke-width="1"/>
+     <rect x="-26" y="52" width="52" height="39" rx="3" fill="none" stroke="#f3e2a8" stroke-opacity=".35" stroke-width=".8"/>
+     <rect x="-30" y="91" width="60" height="4" fill="#000" opacity=".22"/>
+    </g>
+   </g>
+  </g>
+ </g>
+</g>
+</svg>
+
+  <div class="hud-panel hud-panel-left">
+    <div class="hud-topbar">
+    <div class="search-wrap">
+      <button id="search-toggle" class="icon-btn" type="button" aria-label="Открыть выбор пачки или зажигалки" aria-expanded="false" aria-controls="search-dropdown">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5"></circle>
+          <line x1="16.2" y1="16.2" x2="21" y2="21"></line>
+        </svg>
+      </button>
+      <div id="search-dropdown" class="hud-dropdown search-dropdown compact-menu" hidden>
+        <div class="search-tabs">
+          <button class="search-tab is-active" data-tab="packs" type="button">Пачки</button>
+          <button class="search-tab" data-tab="lighters" type="button">Зажигалки</button>
+        </div>
+        <div id="search-results" class="search-results"></div>
+      </div>
+    </div>
+    <button id="sound-toggle" class="icon-btn sound-toggle" type="button" aria-pressed="true" aria-label="Выключить звук" title="Звук">
+      <svg class="sound-on" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z"></path>
+        <path d="M15.5 9a4 4 0 0 1 0 6"></path>
+        <path d="M18 6.5a7.5 7.5 0 0 1 0 11"></path>
+      </svg>
+      <svg class="sound-off" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9.5h3.5L12 5.5v13L7.5 14.5H4z"></path>
+        <line x1="15.5" y1="9.5" x2="20.5" y2="14.5"></line>
+        <line x1="20.5" y1="9.5" x2="15.5" y2="14.5"></line>
+      </svg>
+    </button>
+    </div>
+  </div>
+
+  <div id="counter" class="hud-counter" aria-live="polite" title="Осталось сигарет">
+    <span class="hud-counter-label">СИГАРЕТ</span>
+    <span id="counter-value" class="hud-counter-value">20</span>
+  </div>
+
+  <button id="buy-pack" class="buy-pack" type="button" aria-label="Купить пачку" hidden>
+    <span class="buy-pack-text">Купить пачку</span>
+    <svg class="buy-pack-icon" viewBox="0 0 120 170" aria-hidden="true">
+      <rect x="10" y="20" width="86" height="130" rx="4" fill="#f4efe7" stroke="#2a2a2a" stroke-width="2"/>
+      <path d="M10 76 L53 42 L96 76 L96 150 L10 150 Z" fill="#d11f2a"/>
+      <path d="M10 76 L53 42 L96 76" fill="none" stroke="#f4efe7" stroke-width="2.5"/>
+      <line x1="10" y1="40" x2="96" y2="40" stroke="#2a2a2a" stroke-opacity=".25" stroke-width="1.5"/>
+      <text x="53" y="63" text-anchor="middle" font-family="'Palatino Linotype','Book Antiqua',Georgia,'Times New Roman',serif" font-weight="700" font-size="14" fill="#1e1e1e" letter-spacing="-0.2">Marlboro</text>
+      <rect x="18" y="126" width="70" height="14" rx="2" fill="#f5f3ee"/>
+      <text x="53" y="136" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="6.5" fill="#111">КУРЕНИЕ УБИВАЕТ</text>
+    </svg>
+  </button>
+</div>
+<script src="burn-sound.js"></script>
+<script src="ignite-sound.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
+
+
+
+
+

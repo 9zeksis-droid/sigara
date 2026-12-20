@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Ember</title>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="./style.css">
 </head>
 <body>
 <div class="scene-wrap">
@@ -252,6 +252,86 @@
   <circle cx="1" cy="1" r=".4" fill="#fff" opacity=".012"/>
   <circle cx="3" cy="2.6" r=".35" fill="#000" opacity=".035"/>
  </pattern>
+
+ <!-- НОВОЕ: подик XROS 5 (голубой металл, тёмный картридж, LED) -->
+ <linearGradient id="xrosBodyG" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#3f8fb9"/>
+  <stop offset=".12" stop-color="#8ed3f0"/>
+  <stop offset=".34" stop-color="#d3f0fc"/>
+  <stop offset=".55" stop-color="#7cc6e8"/>
+  <stop offset=".78" stop-color="#4b9cc9"/>
+  <stop offset="1" stop-color="#2f7ba8"/>
+ </linearGradient>
+ <linearGradient id="xrosBodyShadeG" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#ffffff" stop-opacity=".24"/>
+  <stop offset=".28" stop-color="#ffffff" stop-opacity="0"/>
+  <stop offset=".72" stop-color="#000000" stop-opacity="0"/>
+  <stop offset="1" stop-color="#00263f" stop-opacity=".34"/>
+ </linearGradient>
+ <linearGradient id="xrosCartG" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#3b434d"/>
+  <stop offset=".35" stop-color="#232830"/>
+  <stop offset="1" stop-color="#111418"/>
+ </linearGradient>
+ <linearGradient id="xrosMouthG" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#1a1d22"/>
+  <stop offset=".3" stop-color="#4c5560"/>
+  <stop offset=".55" stop-color="#2f363f"/>
+  <stop offset="1" stop-color="#15181c"/>
+ </linearGradient>
+ <linearGradient id="xrosLiquidG" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#ff5a4e"/>
+  <stop offset=".55" stop-color="#c91f2a"/>
+  <stop offset="1" stop-color="#7a1018"/>
+ </linearGradient>
+ <linearGradient id="xrosLedG" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="#eafcff"/>
+  <stop offset=".5" stop-color="#6fe6ff"/>
+  <stop offset="1" stop-color="#2bb7e8"/>
+ </linearGradient>
+ <radialGradient id="xrosLedGlowG">
+  <stop offset="0" stop-color="#78e8ff" stop-opacity=".85"/>
+  <stop offset=".5" stop-color="#37b7e8" stop-opacity=".35"/>
+  <stop offset="1" stop-color="#1f8fca" stop-opacity="0"/>
+ </radialGradient>
+ <clipPath id="xrosBodyClip"><rect x="-42" y="-34" width="84" height="364" rx="30"/></clipPath>
+ <clipPath id="xrosCartClip"><rect x="-28" y="-132" width="56" height="106" rx="12"/></clipPath>
+
+ <!-- НОВОЕ: жижа «Злая Монашка» (тёмный флакон, чёрная крышка, красно-чёрная этикетка) -->
+ <linearGradient id="bottleGlassG" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#0b0b0d"/>
+  <stop offset=".18" stop-color="#2a292e"/>
+  <stop offset=".42" stop-color="#151418"/>
+  <stop offset=".72" stop-color="#252329"/>
+  <stop offset="1" stop-color="#08080a"/>
+ </linearGradient>
+ <linearGradient id="bottleCapG" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#060607"/>
+  <stop offset=".3" stop-color="#3a3a40"/>
+  <stop offset=".55" stop-color="#17171a"/>
+  <stop offset=".8" stop-color="#2b2b30"/>
+  <stop offset="1" stop-color="#050506"/>
+ </linearGradient>
+
+ <!-- НОВОЕ: плотный дым подика (отдельный пресет частиц) -->
+ <radialGradient id="podSmokeG" cx="50%" cy="50%" r="50%">
+  <stop offset="0" stop-color="#f4f4f2" stop-opacity=".82"/>
+  <stop offset=".45" stop-color="#d9dbe0" stop-opacity=".48"/>
+  <stop offset=".8" stop-color="#b9bcc4" stop-opacity=".16"/>
+  <stop offset="1" stop-color="#aeb2ba" stop-opacity="0"/>
+ </radialGradient>
+ <radialGradient id="podSmokeCoreG" cx="50%" cy="50%" r="50%">
+  <stop offset="0" stop-color="#ffffff" stop-opacity=".9"/>
+  <stop offset=".55" stop-color="#e4e6ea" stop-opacity=".5"/>
+  <stop offset="1" stop-color="#cfd2d8" stop-opacity="0"/>
+ </radialGradient>
+ <radialGradient id="podMouthGlowG">
+  <stop offset="0" stop-color="#bff3ff" stop-opacity=".8"/>
+  <stop offset="1" stop-color="#58c9f0" stop-opacity="0"/>
+ </radialGradient>
+ <filter id="podSmokeBlur" x="-40%" y="-30%" width="180%" height="180%">
+  <feGaussianBlur stdDeviation="7"/>
+ </filter>
 </defs>
 
 <!-- центральный круг -->
@@ -1001,6 +1081,145 @@
     </g>
    </g>
   </g>
+  </g><!-- закрыта обёртка #pack, чтобы сцена подика не наследовала её анимации -->
+
+  <!-- НОВОЕ: сцена электронного режима — подик XROS 5, флакон жижи, заливка и дым -->
+  <g id="pod-scene" aria-hidden="true">
+   <!-- ПРАВКА: старый SVG-дым подика удалён — дым теперь рисует canvas-движок EmberSmoke (script.js) -->
+   <!-- ПРАВКА: подик XROS 5 перерисован — вытянутый и узкий корпус (84×364), съёмная дрипка #pod-drip -->
+   <g id="pod-device" transform="translate(400 520) rotate(-4)">
+    <g id="pod-device-inner">
+     <ellipse cx="2" cy="338" rx="56" ry="13" fill="#000" opacity=".42" filter="url(#softBlur)"/>
+     <!-- корпус -->
+     <rect x="-42" y="-34" width="84" height="364" rx="30" fill="url(#xrosBodyG)" stroke="#2a6d94" stroke-width="1.4"/>
+     <g clip-path="url(#xrosBodyClip)">
+      <!-- волнистая текстура -->
+      <g fill="none" stroke-linecap="round">
+       <path d="M-52 26 C-35 0 -18 50 0 24 C18 0 35 50 52 24" stroke="#eaf9ff" stroke-opacity=".34" stroke-width="4.5"/>
+       <path d="M-52 31 C-35 5 -18 55 0 29 C18 5 35 55 52 29" stroke="#2a7099" stroke-opacity=".25" stroke-width="2.2"/>
+       <path d="M-52 62 C-35 36 -18 86 0 60 C18 36 35 86 52 60" stroke="#eaf9ff" stroke-opacity=".33" stroke-width="4.5"/>
+       <path d="M-52 67 C-35 41 -18 91 0 65 C18 41 35 91 52 65" stroke="#2a7099" stroke-opacity=".25" stroke-width="2.2"/>
+       <path d="M-52 98 C-35 72 -18 122 0 96 C18 72 35 122 52 96" stroke="#eaf9ff" stroke-opacity=".32" stroke-width="4.5"/>
+       <path d="M-52 103 C-35 77 -18 127 0 101 C18 77 35 127 52 101" stroke="#2a7099" stroke-opacity=".25" stroke-width="2.2"/>
+       <path d="M-52 134 C-35 108 -18 158 0 132 C18 108 35 158 52 132" stroke="#eaf9ff" stroke-opacity=".31" stroke-width="4.5"/>
+       <path d="M-52 139 C-35 113 -18 163 0 137 C18 113 35 163 52 137" stroke="#2a7099" stroke-opacity=".25" stroke-width="2.2"/>
+       <path d="M-52 170 C-35 144 -18 194 0 168 C18 144 35 194 52 168" stroke="#eaf9ff" stroke-opacity=".30" stroke-width="4.5"/>
+       <path d="M-52 175 C-35 149 -18 199 0 173 C18 149 35 199 52 173" stroke="#2a7099" stroke-opacity=".25" stroke-width="2.2"/>
+       <path d="M-52 206 C-35 180 -18 230 0 204 C18 180 35 230 52 204" stroke="#eaf9ff" stroke-opacity=".29" stroke-width="4.5"/>
+       <path d="M-52 211 C-35 185 -18 235 0 209 C18 185 35 235 52 209" stroke="#2a7099" stroke-opacity=".25" stroke-width="2.2"/>
+       <path d="M-52 242 C-35 216 -18 266 0 240 C18 216 35 266 52 240" stroke="#eaf9ff" stroke-opacity=".28" stroke-width="4.5"/>
+       <path d="M-52 247 C-35 221 -18 271 0 245 C18 221 35 271 52 245" stroke="#2a7099" stroke-opacity=".25" stroke-width="2.2"/>
+       <path d="M-52 278 C-35 252 -18 302 0 276 C18 252 35 302 52 276" stroke="#eaf9ff" stroke-opacity=".27" stroke-width="4.5"/>
+       <path d="M-52 283 C-35 257 -18 307 0 281 C18 257 35 307 52 281" stroke="#2a7099" stroke-opacity=".25" stroke-width="2.2"/>
+       <path d="M-52 314 C-35 288 -18 338 0 312 C18 288 35 338 52 312" stroke="#eaf9ff" stroke-opacity=".26" stroke-width="4.5"/>
+       <path d="M-52 319 C-35 293 -18 343 0 317 C18 293 35 343 52 317" stroke="#2a7099" stroke-opacity=".25" stroke-width="2.2"/>
+      </g>
+      <rect x="-42" y="-34" width="84" height="364" rx="30" fill="url(#xrosBodyShadeG)"/>
+      <rect x="-34" y="-14" width="6" height="320" rx="3" fill="#fff" opacity=".26"/>
+      <rect x="30" y="0" width="5" height="300" rx="2.5" fill="#062c46" opacity=".18"/>
+     </g>
+     <rect x="-37" y="-29" width="74" height="354" rx="26" fill="none" stroke="#e8f8ff" stroke-opacity=".35" stroke-width="1"/>
+
+     <!-- тёмный картридж -->
+     <rect x="-34" y="-138" width="68" height="118" rx="20" fill="url(#xrosCartG)" stroke="#07090b" stroke-width="1.4"/>
+     <!-- жижа в картридже: y/height меняются из JS (applyLiquidLevel) -->
+     <g clip-path="url(#xrosCartClip)">
+      <rect id="pod-liquid-level" x="-28" y="-26" width="56" height="0" rx="8" fill="url(#xrosLiquidG)" opacity="0"/>
+      <ellipse id="pod-liquid-shine" cx="-16" cy="-126" rx="16" ry="4" fill="#fff" opacity=".18"/>
+     </g>
+     <path d="M-28 -124 C-26 -134 -18 -134 -12 -134" fill="none" stroke="#fff" stroke-opacity=".34" stroke-width="3" stroke-linecap="round"/>
+     <rect x="-29" y="-112" width="5" height="80" rx="2.5" fill="#fff" opacity=".10"/>
+     <rect x="24" y="-104" width="4" height="74" rx="2" fill="#000" opacity=".25"/>
+     <!-- отверстие картриджа (видно, когда дрипка снята) -->
+     <ellipse id="pod-cart-hole" cx="0" cy="-134" rx="22" ry="6" fill="#04060a" stroke="#5a6470" stroke-opacity=".6" stroke-width="1.2"/>
+
+     <!-- ПРАВКА: съёмная дрипка (верхняя крышка картриджа) — снимается/возвращается из CSS по стадиям заправки -->
+     <g id="pod-drip">
+      <rect x="-26" y="-200" width="52" height="72" rx="20" fill="url(#xrosMouthG)" stroke="#0a0c0f" stroke-width="1.2"/>
+      <rect x="-16" y="-194" width="32" height="13" rx="6.5" fill="#080a0d"/>
+      <rect x="-21" y="-182" width="5" height="44" rx="2.5" fill="#fff" opacity=".12"/>
+      <rect x="-30" y="-134" width="60" height="9" rx="4.5" fill="#1e2329" stroke="#0a0c0f" stroke-width="1"/>
+      <ellipse id="pod-mouth-glow" cx="0" cy="-188" rx="24" ry="15" fill="url(#podMouthGlowG)" opacity="0"/>
+     </g>
+
+     <!-- надпись и вертикальный LED-индикатор -->
+     <text x="0" y="52" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="11" letter-spacing="2" fill="#0f3e5c" opacity=".78">XROS 5</text>
+     <text x="0" y="64" text-anchor="middle" font-family="Arial,sans-serif" font-size="4.4" letter-spacing="1.6" fill="#0f3e5c" opacity=".55">VAPORESSO</text>
+     <ellipse class="xros-led-halo" cx="0" cy="165" rx="26" ry="56" fill="url(#xrosLedGlowG)" opacity=".55"/>
+     <rect x="-8" y="110" width="16" height="110" rx="8" fill="#0d2637" stroke="#082033" stroke-width="1"/>
+     <g class="xros-led-segs">
+      <rect class="xros-led-seg seg1" x="-3.5" y="117" width="7" height="26" rx="3.5" fill="url(#xrosLedG)"/>
+      <rect class="xros-led-seg seg2" x="-3.5" y="150" width="7" height="26" rx="3.5" fill="url(#xrosLedG)"/>
+      <rect class="xros-led-seg seg3" x="-3.5" y="183" width="7" height="26" rx="3.5" fill="url(#xrosLedG)"/>
+     </g>
+     <rect x="-30" y="318" width="60" height="4" rx="2" fill="#0d3148" opacity=".35"/>
+    </g>
+   </g>
+
+   <!-- жижа «Злая Монашка — Арбуз Земляника»: тёмный флакон-капельница с чёрной крышкой -->
+   <g id="ejuice-bottle" transform="translate(620 640)">
+    <g id="ejuice-bottle-tilt">
+     <ellipse cx="2" cy="132" rx="66" ry="13" fill="#000" opacity=".42" filter="url(#softBlur)"/>
+     <path d="M-62 24 C-62 -6 -34 -12 -24 -40 L-24 -76 L24 -76 L24 -40 C34 -12 62 -6 62 24 L62 104 C62 118 52 128 38 128 L-38 128 C-52 128 -62 118 -62 104 Z" fill="url(#bottleGlassG)" stroke="#060608" stroke-width="1.4"/>
+     <rect x="-50" y="18" width="11" height="96" rx="5.5" fill="#fff" opacity=".10"/>
+     <rect x="44" y="22" width="8" height="92" rx="4" fill="#000" opacity=".28"/>
+     <!-- горлышко и чёрная крышка-капельница -->
+     <rect x="-25" y="-92" width="50" height="30" rx="6" fill="#17171a" stroke="#060608" stroke-width="1"/>
+     <rect x="-33" y="-118" width="66" height="34" rx="8" fill="url(#bottleCapG)" stroke="#050506" stroke-width="1"/>
+     <g stroke="#4a4a52" stroke-opacity=".45" stroke-width="1.2">
+      <line x1="-22" y1="-114" x2="-22" y2="-88"/><line x1="-12" y1="-114" x2="-12" y2="-88"/><line x1="-2" y1="-114" x2="-2" y2="-88"/><line x1="8" y1="-114" x2="8" y2="-88"/><line x1="18" y1="-114" x2="18" y2="-88"/>
+     </g>
+     <path d="M-23 -116 L-23 -150 C-23 -170 -12 -180 0 -180 C12 -180 23 -170 23 -150 L23 -116 Z" fill="url(#bottleCapG)" stroke="#050506" stroke-width="1"/>
+     <rect x="-14" y="-166" width="6" height="36" rx="3" fill="#fff" opacity=".16"/>
+     <rect x="-34" y="-104" width="68" height="4" rx="2" fill="#000" opacity=".35"/>
+
+     <!-- ПРАВКА: шкала остатка жижи во флаконе (высота — из JS applyBottle) -->
+     <g id="bottle-gauge">
+      <rect x="53.5" y="22" width="5" height="86" rx="2.5" fill="#050506" stroke="#3a3a40" stroke-width=".6"/>
+      <rect id="bottle-gauge-fill" x="54.3" y="23" width="3.4" height="84" rx="1.7" fill="#e2333b"/>
+     </g>
+
+     <!-- красно-чёрная этикетка с иллюстрацией монашки -->
+     <g id="ejuice-label">
+      <rect x="-51" y="12" width="102" height="102" rx="7" fill="#0d0c0f" stroke="#2c2a2f" stroke-width=".8"/>
+      <path d="M-51 19 C-51 14.5 -47.5 12 -43 12 L43 12 C47.5 12 51 14.5 51 19 L51 31 L-51 31 Z" fill="#b31924"/>
+      <path d="M-51 95 L51 95 L51 107 C51 111.5 47.5 114 43 114 L-43 114 C-47.5 114 -51 111.5 -51 107 Z" fill="#b31924"/>
+      <line x1="-49" y1="33.5" x2="49" y2="33.5" stroke="#d9b86a" stroke-opacity=".65" stroke-width=".8"/>
+      <line x1="-49" y1="92.5" x2="49" y2="92.5" stroke="#d9b86a" stroke-opacity=".65" stroke-width=".8"/>
+      <text x="0" y="24.5" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="8.2" letter-spacing="1.1" fill="#f7efe2">ЗЛАЯ МОНАШКА</text>
+      <text x="0" y="106" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="6" letter-spacing=".9" fill="#f7efe2">АРБУЗ · ЗЕМЛЯНИКА</text>
+      <!-- иллюстрация: монашка в чёрном апостольнике на красном фоне -->
+      <circle cx="0" cy="60" r="23" fill="#8f121c" opacity=".55"/>
+      <circle cx="0" cy="60" r="19.5" fill="none" stroke="#d9b86a" stroke-opacity=".55" stroke-width=".8"/>
+      <path d="M-15 88 C-17 72 -11 63 -8 60 L8 60 C11 63 17 72 15 88 Z" fill="#141318" stroke="#34323a" stroke-width="1"/>
+      <path d="M-12 64 C-14 46 -8 36 0 36 C8 36 14 46 12 64 L11 77 L-11 77 Z" fill="#0b0b0d" stroke="#3a3840" stroke-width="1"/>
+      <path d="M-9 60 C-9 48 -5 45 0 45 C5 45 9 48 9 60 C9 67 5 70 0 70 C-5 70 -9 67 -9 60 Z" fill="#f0e9dc"/>
+      <path d="M-9 56 C-8 47 -3 44 0 44 C3 44 8 47 9 56" fill="none" stroke="#0b0b0d" stroke-width="2.2"/>
+      <path d="M-6 58.5 L-2 60 M6 58.5 L2 60" stroke="#1a1a1c" stroke-width="1.2" stroke-linecap="round"/>
+      <circle cx="-3.6" cy="61.3" r=".9" fill="#b31924"/><circle cx="3.6" cy="61.3" r=".9" fill="#b31924"/>
+      <path d="M-2.2 66.4 C-1 65.4 1 65.4 2.2 66.4" fill="none" stroke="#3b2a26" stroke-width=".9" stroke-linecap="round"/>
+      <path d="M-9 76 L0 84 L9 76 L11 89 L-11 89 Z" fill="#f0e9dc"/>
+      <path d="M0 79 L0 88 M-3 82.5 L3 82.5" stroke="#d9b86a" stroke-width="1.3" stroke-linecap="round"/>
+     </g>
+     <rect x="-50" y="20" width="7" height="86" rx="3.5" fill="#fff" opacity=".08"/>
+     <path d="M-46 27 C-40 18 -34 4 -22 -8" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="3" stroke-linecap="round"/>
+     <!-- ПРАВКА: метка «пусто», видна только когда флакон закончился -->
+     <g id="bottle-empty-tag" transform="rotate(-12 0 62)">
+      <rect x="-40" y="48" width="80" height="26" rx="4" fill="#0d0c0f" stroke="#e0454f" stroke-width="1.6"/>
+      <text x="0" y="66" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="14" letter-spacing="2" fill="#e0454f">ПУСТО</text>
+     </g>
+    </g>
+   </g>
+
+   <!-- струя жижи при заливке (видна во время анимации) -->
+   <g id="pod-pour-stream" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path class="pour-stream" d="M419 362 C410 370 399 372 393 392" stroke="url(#xrosLiquidG)" stroke-width="6"/>
+    <path class="pour-stream pour-stream-hi" d="M418 360 C410 368 400 371 394 390" stroke="#ffb1a6" stroke-opacity=".7" stroke-width="1.8"/>
+    <circle class="pour-drop d1" cx="404" cy="376" r="3.6" fill="#e2333b"/>
+    <circle class="pour-drop d2" cx="398" cy="381" r="3" fill="#ff7a6e"/>
+    <circle class="pour-drop d3" cx="410" cy="368" r="3.4" fill="#d9242f"/>
+   </g>
+  </g>
  </g>
 </g>
 </svg>
@@ -1042,6 +1261,12 @@
     <span id="counter-value" class="hud-counter-value">20</span>
   </div>
 
+  <!-- ПРАВКА: счётчик затяжек вместо счётчика сигарет (показывается только в режиме подика) -->
+  <div id="puff-counter" class="hud-counter hud-counter-puffs" aria-live="polite" title="Осталось затяжек">
+    <span class="hud-counter-label">ЗАТЯЖЕК</span>
+    <span id="puff-counter-value" class="hud-counter-value">0</span>
+  </div>
+
   <button id="buy-pack" class="buy-pack" type="button" aria-label="Купить пачку" hidden>
     <span class="buy-pack-text">Купить пачку</span>
     <svg class="buy-pack-icon" viewBox="0 0 120 170" aria-hidden="true">
@@ -1054,10 +1279,80 @@
       <text x="53" y="136" text-anchor="middle" font-family="Arial,sans-serif" font-weight="800" font-size="6.5" fill="#111">КУРЕНИЕ УБИВАЕТ</text>
     </svg>
   </button>
+
+  <!-- НОВОЕ: HUD режима подика (статус, остаток затяжек, выход к сигаретам) -->
+  <div id="pod-hud" class="pod-hud" hidden>
+    <span id="pod-hud-dot" class="pod-hud-dot" aria-hidden="true"></span>
+    <span class="pod-hud-copy">
+      <span class="pod-hud-kicker">Подик · <span id="pod-hud-name">XROS 5</span></span>
+      <span id="pod-hud-status" class="pod-hud-status">Выберите жижу</span>
+    </span>
+    <!-- ПРАВКА: остаток жижи во флаконе (мл) -->
+    <span id="pod-hud-bottle" class="pod-hud-bottle" hidden></span>
+    <button id="pod-exit" class="pod-hud-exit" type="button">← К сигаретам</button>
+  </div>
+
+  <!-- НОВОЕ: подсказка/отказ в режиме подика -->
+  <div id="pod-toast" class="pod-toast" role="status" aria-live="polite" hidden></div>
+
+  <!-- ПРАВКА: индикатор длительности затяжки при удержании (и для сигарет, и для подика) -->
+  <div id="puff-meter" class="puff-meter" data-kind="cig" aria-hidden="true" hidden>
+    <div class="puff-meter-top"><span id="puff-meter-label" class="puff-meter-label">Лёгкая затяжка</span><span id="puff-meter-time" class="puff-meter-time">0.0 с</span></div>
+    <div class="puff-meter-bar"><i id="puff-meter-fill"></i></div>
+  </div>
 </div>
-<script src="burn-sound.js"></script>
-<script src="ignite-sound.js"></script>
-<script src="script.js"></script>
+
+<!-- НОВОЕ: кнопка «Электронные сигареты» в левом нижнем углу -->
+<button id="ecig-toggle" class="ecig-toggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="ecig-modal">
+  <span class="ecig-toggle-icon" aria-hidden="true">
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="5" width="6" height="12" rx="2.4"></rect>
+      <path d="M10.5 2.8v2.2M13.5 2.8v2.2"></path>
+      <path d="M8 20.2c1.3-1 2.7-1 4 0s2.7 1 4 0"></path>
+    </svg>
+  </span>
+  <span class="ecig-toggle-copy">
+    <span class="ecig-toggle-kicker">Альтернатива</span>
+    <span class="ecig-toggle-label">Электронные сигареты</span>
+  </span>
+  <span class="ecig-toggle-arrow" aria-hidden="true">→</span>
+</button>
+
+<!-- НОВОЕ: модальное окно «Электронные сигареты» (контент рендерится из script.js) -->
+<div id="ecig-modal" class="ecig-modal" hidden>
+  <div class="ecig-backdrop" data-ecig-close></div>
+  <section class="ecig-dialog" role="dialog" aria-modal="true" aria-labelledby="ecig-title">
+    <header class="ecig-head">
+      <div class="ecig-head-top">
+        <span class="ecig-kicker">Ember · Альтернатива</span>
+        <button id="ecig-close" class="ecig-close" type="button" aria-label="Закрыть" data-ecig-close>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="ecig-nav">
+        <button id="ecig-back" class="ecig-back" type="button" hidden><span aria-hidden="true">←</span> Назад</button>
+        <nav id="ecig-crumbs" class="ecig-crumbs" aria-label="Навигация по разделам"></nav>
+      </div>
+      <h2 id="ecig-title" class="ecig-title">Электронные сигареты</h2>
+      <p id="ecig-sub" class="ecig-sub">Подики, жидкость и готовые решения</p>
+      <!-- НОВОЕ: уведомление каталога (например, если сигарета ещё догорает) -->
+      <p id="ecig-notice" class="ecig-notice" role="status" hidden></p>
+    </header>
+    <div id="ecig-body" class="ecig-body"></div>
+    <footer class="ecig-foot">
+      <span>Ember · электронные сигареты</span>
+      <span>Esc — закрыть</span>
+    </footer>
+  </section>
+</div>
+
+<!-- Относительные пути (./...) для локального запуска и хостинга -->
+<script src="./burn-sound.js"></script>
+<script src="./ignite-sound.js"></script>
+<script src="./cig-sound.js"></script>
+<script src="./script.js"></script>
 </body>
 </html>
 

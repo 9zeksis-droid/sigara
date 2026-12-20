@@ -55,7 +55,7 @@ body{
   transform-box:fill-box;
   transform-origin:50% 100%;
 }
-.burning .smoke{opacity:1}
+.burning .smoke{opacity:.5} /* ПРАВКА: тонкие SVG-струи приглушены, основной дым — canvas */
 .burning .smoke-s{animation:smokeRise 3.8s ease-in-out infinite}
 .burning .smoke-s.s1{animation-duration:3.8s;animation-delay:0s}
 .burning .smoke-s.s2{animation-duration:4.6s;animation-delay:.6s}
@@ -180,7 +180,7 @@ body{
 /* HUD: счётчик и покупка */
 .hud-counter{
   position:absolute;
-  right:7%;
+  right:5%; /* ПРАВКА: сдвинут вправо и выровнен по краю с кнопкой «Купить пачку» */
   bottom:7%;
   text-align:right;
   color:#e2e1de;
@@ -489,3 +489,791 @@ body{
 .sound-toggle.is-muted .sound-on{display:none}
 .sound-toggle.is-muted .sound-off{display:block}
 .search-dropdown{z-index:30}
+
+/* ============================================================
+   НОВОЕ: «Электронные сигареты» — кнопка и модальное окно
+   Стиль повторяет существующий HUD: тёмное стекло, тонкие
+   рамки, серифная типографика и тёплый золотой акцент.
+   ============================================================ */
+
+/* Кнопка в левом нижнем углу */
+.ecig-toggle{
+  position:fixed;
+  left:16px;
+  bottom:16px;
+  z-index:40;
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  padding:11px 14px 11px 12px;
+  background:rgba(24,24,26,.78);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:12px;
+  color:#f3f1ed;
+  cursor:pointer;
+  text-align:left;
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  box-shadow:0 10px 30px rgba(0,0,0,.38);
+  transition:transform .2s ease,border-color .2s ease,background .2s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.ecig-toggle:hover{
+  transform:translateY(-2px);
+  border-color:rgba(255,255,255,.3);
+  background:rgba(30,30,33,.86);
+}
+.ecig-toggle:focus-visible{outline:2px solid #9a9a9e;outline-offset:3px}
+.ecig-toggle-icon{
+  width:36px;
+  height:36px;
+  flex:0 0 auto;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:9px;
+  color:#d9b86a;
+  background:rgba(255,255,255,.03);
+}
+.ecig-toggle-copy{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ecig-toggle-kicker{
+  font-family:'Palatino Linotype','Book Antiqua',Georgia,'Times New Roman',serif;
+  font-size:8px;
+  letter-spacing:2.2px;
+  text-transform:uppercase;
+  color:rgba(217,184,106,.85);
+}
+.ecig-toggle-label{
+  font-family:'Palatino Linotype','Book Antiqua',Georgia,'Times New Roman',serif;
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.2px;
+  white-space:nowrap;
+}
+.ecig-toggle-arrow{
+  font-family:Georgia,'Times New Roman',serif;
+  font-size:16px;
+  color:rgba(243,241,237,.5);
+  transition:transform .2s ease;
+}
+.ecig-toggle:hover .ecig-toggle-arrow{transform:translateX(2px)}
+
+/* Оверлей и диалог */
+.ecig-modal{
+  position:fixed;
+  inset:0;
+  z-index:100;
+  display:grid;
+  place-items:center;
+  padding:16px;
+}
+.ecig-modal[hidden]{display:none !important}
+.ecig-backdrop{
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,.68);
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  animation:ecigFade .25s ease both;
+}
+.ecig-dialog{
+  position:relative;
+  width:min(760px,calc(100vw - 32px));
+  max-height:min(82vh,760px);
+  display:flex;
+  flex-direction:column;
+  background:linear-gradient(180deg,#151517 0%,#0b0b0c 100%);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:18px;
+  box-shadow:0 40px 120px rgba(0,0,0,.65);
+  color:#f3f1ed;
+  overflow:hidden;
+  animation:ecigRise .35s cubic-bezier(.2,.8,.2,1) both;
+}
+.ecig-dialog::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(217,184,106,.7),transparent);
+  pointer-events:none;
+}
+
+/* Шапка и навигация */
+.ecig-head{
+  padding:26px 30px 18px;
+  border-bottom:1px solid rgba(255,255,255,.08);
+  flex:0 0 auto;
+}
+.ecig-head-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.ecig-kicker{
+  font-family:'Palatino Linotype','Book Antiqua',Georgia,'Times New Roman',serif;
+  font-size:9px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:rgba(217,184,106,.9);
+}
+.ecig-close{
+  width:34px;
+  height:34px;
+  flex:0 0 auto;
+  display:grid;
+  place-items:center;
+  background:transparent;
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:50%;
+  color:rgba(243,241,237,.8);
+  cursor:pointer;
+  transition:border-color .2s ease,color .2s ease,background .2s ease;
+}
+.ecig-close:hover{border-color:rgba(255,255,255,.32);color:#fff;background:rgba(255,255,255,.05)}
+.ecig-close:focus-visible{outline:2px solid #9a9a9e;outline-offset:2px}
+.ecig-nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px;min-height:26px}
+.ecig-back{
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  background:transparent;
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:999px;
+  color:rgba(243,241,237,.78);
+  padding:5px 11px;
+  cursor:pointer;
+  font-family:'Palatino Linotype','Book Antiqua',Georgia,'Times New Roman',serif;
+  font-size:12px;
+  letter-spacing:.2px;
+  transition:border-color .2s ease,color .2s ease;
+}
+.ecig-back[hidden]{display:none !important}
+.ecig-back:hover{border-color:rgba(255,255,255,.3);color:#fff}
+.ecig-back:focus-visible{outline:2px solid #9a9a9e;outline-offset:2px}
+.ecig-crumbs{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  flex-wrap:wrap;
+  font-family:'Palatino Linotype','Book Antiqua',Georgia,'Times New Roman',serif;
+  font-size:11px;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  color:rgba(243,241,237,.45);
+}
+.ecig-crumb{
+  background:none;
+  border:none;
+  padding:0;
+  color:rgba(243,241,237,.55);
+  font:inherit;
+  letter-spacing:inherit;
+  text-transform:inherit;
+  cursor:pointer;
+  transition:color .2s ease;
+}
+.ecig-crumb:hover{color:#f3f1ed}
+.ecig-crumb:focus-visible{outline:1px solid #9a9a9e;outline-offset:3px}
+.ecig-crumb-sep{color:rgba(243,241,237,.28)}
+.ecig-crumb-current{color:rgba(243,241,237,.9)}
+.ecig-title{
+  margin:14px 0 0;
+  font-family:'Palatino Linotype','Book Antiqua',Georgia,'Times New Roman',serif;
+  font-size:clamp(26px,4vw,36px);
+  line-height:1.08;
+  font-weight:700;
+  letter-spacing:-.2px;
+}
+.ecig-sub{
+  margin:8px 0 0;
+  max-width:56ch;
+  font-family:'Palatino Linotype','Book Antiqua',Georgia,'Times New Roman',serif;
+  font-size:13.5px;
+  line-height:1.55;
+  color:rgba(243,241,237,.58);
+}
+
+/* Контент */
+.ecig-body{
+  padding:22px 30px 26px;
+  overflow:auto;
+  flex:1 1 auto;
+  min-height:0;
+}
+.ecig-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ecig-card{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  min-height:176px;
+  padding:20px 20px 16px;
+  background:rgba(255,255,255,.025);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:14px;
+  color:#f3f1ed;
+  text-align:left;
+  cursor:pointer;
+  transition:border-color .22s ease,background .22s ease,transform .22s ease;
+}
+.ecig-card:hover{
+  border-color:rgba(255,255,255,.28);
+  background:rgba(255,255,255,.05);
+  transform:translateY(-2px);
+}
+.ecig-card:focus-visible{outline:2px solid #9a9a9e;outline-offset:2px}
+.ecig-card-num{
+  font-family:Georgia,'Times New Roman',serif;
+  font-size:11px;
+  letter-spacing:1.6px;
+  color:rgba(217,184,106,.8);
+}
+.ecig-card-body{display:block}
+.ecig-card-title{
+  display:block;
+  font-family:'Palatino Linotype','Book Antiqua',Georgia,'Times New Roman',serif;
+  font-size:24px;
+  font-weight:700;
+  line-height:1.1;
+  letter-spacing:-.2px;
+}
+.ecig-card-desc{
+  display:block;
+  margin-top:6px;
+  font-family:'Palatino Linotype','Book Antiqua',Georgia,'Times New Roman',serif;
+  font-size:12.5px;
+  line-height:1.5;
+  color:rgba(243,241,237,.52);
+}
+.ecig-card-bottom{
+  margin-top:auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding-top:12px;
+  border-top:1px solid rgba(255,255,255,.08);
+}
+.ecig-card-meta{
+  font-family:'Palatino Linotype','Book Antiqua',Georgia,'Times New Roman',serif;
+  font-size:10px;
+  letter-spacing:1.6px;
+  text-transform:uppercase;
+  color:rgba(243,241,237,.48);
+}
+.ecig-card-arrow{
+  font-family:Georgia,'Times New Roman',serif;
+  font-size:18px;
+  color:rgba(217,184,106,.75);
+  transition:transform .2s ease;
+}
+.ecig-card:hover .ecig-card-arrow{transform:translateX(3px)}
+
+/* Пустое состояние и будущие списки моделей/вкусов */
+.ecig-empty{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:10px;
+  padding:26px 24px 30px;
+  border:1px dashed rgba(255,255,255,.16);
+  border-radius:14px;
+  background:rgba(255,255,255,.02);
+}
+.ecig-empty-mark{
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  border:1px solid rgba(217,184,106,.45);
+  border-radius:50%;
+  font-family:Georgia,'Times New Roman',serif;
+  font-size:15px;
+  color:rgba(217,184,106,.9);
+}
+.ecig-empty h3{
+  margin:2px 0 0;
+  font-family:'Palatino Linotype','Book Antiqua',Georgia,'Times New Roman',serif;
+  font-size:22px;
+  font-weight:700;
+  line-height:1.15;
+}
+.ecig-empty p{
+  margin:0;
+  max-width:52ch;
+  font-family:'Palatino Linotype','Book Antiqua',Georgia,'Times New Roman',serif;
+  font-size:13.5px;
+  line-height:1.6;
+  color:rgba(243,241,237,.55);
+}
+.ecig-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.ecig-item{
+  display:flex;
+  align-items:baseline;
+  gap:12px;
+  flex-wrap:wrap;
+  padding:14px 16px;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:10px;
+  background:rgba(255,255,255,.02);
+}
+.ecig-item-name{
+  font-family:'Palatino Linotype','Book Antiqua',Georgia,'Times New Roman',serif;
+  font-size:15px;
+  font-weight:700;
+}
+.ecig-item-meta,.ecig-item-flavors{
+  font-family:'Palatino Linotype','Book Antiqua',Georgia,'Times New Roman',serif;
+  font-size:12px;
+  color:rgba(243,241,237,.5);
+}
+
+/* Подвал диалога */
+.ecig-foot{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:6px 12px;
+  padding:14px 30px;
+  border-top:1px solid rgba(255,255,255,.08);
+  font-family:'Palatino Linotype','Book Antiqua',Georgia,'Times New Roman',serif;
+  font-size:9.5px;
+  letter-spacing:1.8px;
+  text-transform:uppercase;
+  color:rgba(243,241,237,.34);
+  flex:0 0 auto;
+}
+
+@keyframes ecigFade{from{opacity:0}to{opacity:1}}
+@keyframes ecigRise{
+  from{opacity:0;transform:translateY(14px) scale(.985)}
+  to{opacity:1;transform:none}
+}
+
+/* Адаптив: компактная кнопка и одноколоночный каталог */
+@media (max-width:720px){
+  .ecig-toggle{left:12px;bottom:12px;padding:9px 11px;gap:10px}
+  .ecig-toggle-icon{width:32px;height:32px}
+  .ecig-toggle-kicker{display:none}
+  .ecig-toggle-copy{gap:0}
+  .ecig-toggle-label{font-size:13.5px}
+  .ecig-toggle-arrow{display:none}
+  .ecig-modal{padding:10px}
+  .ecig-dialog{width:calc(100vw - 20px);max-height:calc(100dvh - 20px);border-radius:14px}
+  .ecig-head{padding:20px 20px 16px}
+  .ecig-body{padding:18px 20px 22px}
+  .ecig-foot{padding:12px 20px;font-size:9px;letter-spacing:1.4px}
+  .ecig-grid{grid-template-columns:1fr}
+  .ecig-card{min-height:0}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .ecig-backdrop,.ecig-dialog{animation:none}
+  .ecig-toggle,.ecig-card,.ecig-toggle-arrow,.ecig-card-arrow{transition:none}
+}
+
+/* ============================================================
+   НОВОЕ: подик XROS 5 — интерактивные позиции каталога и поиск
+   ============================================================ */
+.ecig-notice{
+  margin:12px 0 0;
+  padding:9px 12px;
+  border:1px solid rgba(224,122,114,.45);
+  border-radius:9px;
+  background:rgba(224,122,114,.10);
+  color:#f0b4ae;
+  font-family:'Palatino Linotype','Book Antiqua',Georgia,'Times New Roman',serif;
+  font-size:13px;
+  line-height:1.45;
+}
+.ecig-notice[hidden]{display:none !important}
+
+.ecig-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.ecig-filter-wrap{
+  position:relative;
+  flex:1 1 260px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-width:0;
+  padding:0 12px;
+  height:42px;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:10px;
+  background:rgba(255,255,255,.03);
+  color:rgba(243,241,237,.5);
+  transition:border-color .2s ease,background .2s ease;
+}
+.ecig-filter-wrap:focus-within{border-color:rgba(217,184,106,.55);background:rgba(255,255,255,.05)}
+.ecig-filter-icon{flex:0 0 auto}
+.ecig-filter{
+  flex:1 1 auto;
+  min-width:0;
+  height:100%;
+  background:transparent;
+  border:none;
+  outline:none;
+  color:#f3f1ed;
+  font-family:'Palatino Linotype','Book Antiqua',Georgia,'Times New Roman',serif;
+  font-size:14px;
+}
+.ecig-filter::placeholder{color:rgba(243,241,237,.38)}
+.ecig-count{
+  flex:0 0 auto;
+  font-family:'Palatino Linotype','Book Antiqua',Georgia,'Times New Roman',serif;
+  font-size:10.5px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:rgba(243,241,237,.45);
+}
+.ecig-list-wrap{min-height:170px}
+.ecig-item{display:block;padding:0;border:none;background:transparent}
+.ecig-item.is-static{padding:14px 16px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(255,255,255,.02)}
+.ecig-item-btn{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  padding:14px 16px;
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:14px;
+  background:rgba(255,255,255,.025);
+  color:#f3f1ed;
+  text-align:left;
+  cursor:pointer;
+  font:inherit;
+  transition:border-color .22s ease,background .22s ease,transform .22s ease,box-shadow .22s ease;
+}
+.ecig-item-btn:hover{border-color:rgba(255,255,255,.28);background:rgba(255,255,255,.05);transform:translateY(-1px)}
+.ecig-item-btn:focus-visible{outline:2px solid #9a9a9e;outline-offset:2px}
+.ecig-item.is-selected .ecig-item-btn{border-color:rgba(217,184,106,.5);background:rgba(217,184,106,.06);box-shadow:inset 0 0 0 1px rgba(217,184,106,.12)}
+.ecig-item-preview{
+  flex:0 0 auto;
+  width:72px;
+  height:96px;
+  display:grid;
+  place-items:center;
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:10px;
+  background:radial-gradient(circle at 50% 38%,rgba(255,255,255,.08),rgba(255,255,255,.01) 70%);
+}
+.ecig-item-body{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1 1 auto}
+.ecig-item-head{display:flex;align-items:baseline;gap:8px 12px;flex-wrap:wrap}
+.ecig-item-name{font-family:'Palatino Linotype','Book Antiqua',Georgia,'Times New Roman',serif;font-size:17px;font-weight:700;line-height:1.2}
+.ecig-item-meta{font-family:'Palatino Linotype','Book Antiqua',Georgia,'Times New Roman',serif;font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:rgba(217,184,106,.78)}
+.ecig-item-desc{font-family:'Palatino Linotype','Book Antiqua',Georgia,'Times New Roman',serif;font-size:12.5px;line-height:1.5;color:rgba(243,241,237,.55)}
+.ecig-item-tags{display:flex;align-items:center;gap:6px 8px;flex-wrap:wrap;margin-top:2px}
+.ecig-item-flavors{display:inline-flex;gap:6px;flex-wrap:wrap}
+.ecig-chip{
+  display:inline-flex;
+  align-items:center;
+  padding:3px 8px;
+  border:1px solid rgba(255,255,255,.12);
+  border-radius:999px;
+  background:rgba(255,255,255,.03);
+  font-family:'Palatino Linotype','Book Antiqua',Georgia,'Times New Roman',serif;
+  font-size:11px;
+  color:rgba(243,241,237,.72);
+  white-space:nowrap;
+}
+.ecig-item-alias{font-family:'Palatino Linotype','Book Antiqua',Georgia,'Times New Roman',serif;font-size:11px;font-style:italic;color:rgba(243,241,237,.42)}
+.ecig-item-cta{
+  flex:0 0 auto;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  padding:8px 12px;
+  border:1px solid rgba(217,184,106,.4);
+  border-radius:999px;
+  font-family:'Palatino Linotype','Book Antiqua',Georgia,'Times New Roman',serif;
+  font-size:11px;
+  letter-spacing:1.1px;
+  text-transform:uppercase;
+  color:#ecd193;
+  white-space:nowrap;
+  transition:background .2s ease,border-color .2s ease;
+}
+.ecig-item-btn:hover .ecig-item-cta{background:rgba(217,184,106,.12);border-color:rgba(217,184,106,.7)}
+.ecig-item.is-selected .ecig-item-cta{background:rgba(217,184,106,.16);border-color:rgba(217,184,106,.75);color:#f7e3b3}
+.ecig-item-cta-arrow{font-family:Georgia,'Times New Roman',serif;font-size:14px;transition:transform .2s ease}
+.ecig-item-btn:hover .ecig-item-cta-arrow{transform:translateX(2px)}
+
+/* ============================================================
+   НОВОЕ: сцена подика XROS 5 — режим, появление, HUD и подсказки
+   ============================================================ */
+body.mode-ecig #cigarette-mover,
+body.mode-ecig #pack,
+body.mode-ecig .lighter-unit,
+body.mode-ecig #glow,
+body.mode-ecig #flash{opacity:0 !important;visibility:hidden;transition:opacity .3s ease,visibility .3s ease}
+body.mode-ecig .buy-pack{display:none !important}
+
+#pod-scene{opacity:0;visibility:hidden;transition:opacity .45s ease,visibility .45s ease}
+body.mode-ecig #pod-scene{opacity:1;visibility:visible}
+
+/* подик и флакон появляются на сцене только после выбора в каталоге */
+#pod-device-inner{
+  opacity:0;
+  transform:translateY(54px) scale(.94);
+  transform-box:fill-box;
+  transform-origin:50% 100%;
+  transition:opacity .45s ease,transform .6s cubic-bezier(.2,.8,.2,1);
+}
+body.mode-ecig.has-pod #pod-device-inner{opacity:1;transform:none}
+
+#ejuice-bottle-tilt{
+  opacity:0;
+  transform:translateY(46px);
+  transform-box:fill-box;
+  transform-origin:50% 0%; /* ПРАВКА: точка вращения — горлышко флакона */
+  transition:opacity .4s ease,transform .55s cubic-bezier(.2,.8,.2,1);
+}
+body.mode-ecig.has-liquid #ejuice-bottle-tilt{opacity:1;transform:none}
+#pod-mouth-glow{opacity:0;transition:opacity .25s ease}
+
+/* HUD режима подика: статус, затяжки, возврат к сигаретам */
+.pod-hud{
+  position:absolute;
+  top:2%;
+  right:2%;
+  z-index:25;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  max-width:min(460px,88%);
+  padding:9px 10px 9px 12px;
+  background:rgba(18,18,20,.78);
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:12px;
+  color:#f3f1ed;
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  box-shadow:0 10px 28px rgba(0,0,0,.35);
+  font-family:'Palatino Linotype','Book Antiqua',Georgia,'Times New Roman',serif;
+}
+.pod-hud[hidden]{display:none !important}
+.pod-hud-dot{width:8px;height:8px;flex:0 0 auto;border-radius:50%;background:#8a8a8e;box-shadow:0 0 0 3px rgba(255,255,255,.06)}
+.pod-hud-dot.is-ready{background:#d9b86a;box-shadow:0 0 0 3px rgba(217,184,106,.16)}
+.pod-hud-dot.is-pouring{background:#e0454f;box-shadow:0 0 0 3px rgba(224,69,79,.18);animation:dotPulse 1s ease-in-out infinite alternate}
+.pod-hud-dot.is-filled{background:#5fd0ef;box-shadow:0 0 0 3px rgba(95,208,239,.18)}
+.pod-hud-dot.is-puffing{background:#bff3ff;box-shadow:0 0 0 3px rgba(95,208,239,.22);animation:dotPulse .5s ease-in-out infinite alternate}
+.pod-hud-dot.is-pod-only,.pod-hud-dot.is-liquid-only{background:#e07a72;box-shadow:0 0 0 3px rgba(224,122,114,.16)}
+.pod-hud-copy{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
+.pod-hud-kicker{font-size:8.5px;letter-spacing:2px;text-transform:uppercase;color:rgba(217,184,106,.85);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pod-hud-status{font-size:14px;font-weight:700;line-height:1.2;white-space:nowrap}
+.pod-hud-puffs{flex:0 0 auto;padding:5px 9px;border:1px solid rgba(95,208,239,.35);border-radius:999px;background:rgba(95,208,239,.08);color:#bdefff;font-size:11px;white-space:nowrap}
+.pod-hud-puffs[hidden]{display:none !important}
+.pod-hud-exit{
+  flex:0 0 auto;
+  padding:6px 10px;
+  border:1px solid rgba(255,255,255,.14);
+  border-radius:999px;
+  background:transparent;
+  color:rgba(243,241,237,.78);
+  cursor:pointer;
+  font-family:inherit;
+  font-size:11px;
+  white-space:nowrap;
+  transition:border-color .2s ease,color .2s ease,background .2s ease;
+}
+.pod-hud-exit:hover{border-color:rgba(255,255,255,.3);color:#fff;background:rgba(255,255,255,.05)}
+.pod-hud-exit:focus-visible{outline:2px solid #9a9a9e;outline-offset:2px}
+
+/* Подсказка/отказ в режиме подика */
+.pod-toast{
+  position:absolute;
+  left:50%;
+  bottom:7%;
+  z-index:26;
+  transform:translateX(-50%);
+  max-width:min(460px,calc(100% - 150px));
+  padding:11px 16px;
+  border:1px solid rgba(255,255,255,.16);
+  border-radius:12px;
+  background:rgba(16,16,18,.9);
+  color:#f3f1ed;
+  font-family:'Palatino Linotype','Book Antiqua',Georgia,'Times New Roman',serif;
+  font-size:13.5px;
+  line-height:1.4;
+  text-align:center;
+  box-shadow:0 14px 34px rgba(0,0,0,.45);
+  backdrop-filter:blur(6px);
+  -webkit-backdrop-filter:blur(6px);
+  pointer-events:none;
+}
+.pod-toast[hidden]{display:none !important}
+.pod-toast.is-visible{animation:toastIn .28s cubic-bezier(.2,.8,.2,1) both}
+.pod-toast.is-ok{border-color:rgba(217,184,106,.48);color:#f4e3bd}
+.pod-toast.is-refusal{
+  border-color:rgba(224,122,114,.65);
+  background:rgba(34,16,17,.94);
+  color:#ffd9d4;
+  font-weight:700;
+  animation:toastIn .28s cubic-bezier(.2,.8,.2,1) both,toastShake .42s ease .1s 1;
+}
+
+/* ПРАВКА: реалистичная заправка по стадиям (классы pod-stage-open / fill / close ставит script.js):
+   open  — дрипка снимается вверх-влево, флакон подносится горлышком к открытому отверстию;
+   fill  — жижа течёт в картридж, шкала поднимается;
+   close — флакон уходит, дрипка возвращается на место. */
+#pod-drip{
+  transform-box:fill-box;
+  transform-origin:50% 100%;
+  transition:transform .8s cubic-bezier(.3,.7,.2,1);
+}
+body.pod-stage-open #pod-drip,
+body.pod-stage-fill #pod-drip{transform:translate(-64px,-96px) rotate(-22deg)}
+body.pod-stage-close #pod-drip{transition:transform .65s cubic-bezier(.3,.7,.2,1) .3s}
+
+body.mode-ecig.has-liquid.pod-stage-open #ejuice-bottle-tilt{
+  transform:translate(-204px,-104px) rotate(-125deg);
+  transition:transform .95s cubic-bezier(.3,.7,.2,1),opacity .4s ease;
+}
+body.mode-ecig.has-liquid.pod-stage-fill #ejuice-bottle-tilt{
+  transform:translate(-204px,-104px) rotate(-130deg);
+  transition:transform 1.8s ease-in-out,opacity .4s ease;
+}
+body.mode-ecig.has-liquid.pod-stage-close #ejuice-bottle-tilt{
+  transform:none;
+  transition:transform .8s cubic-bezier(.3,.7,.2,1),opacity .4s ease;
+}
+#pod-pour-stream{opacity:0;transition:opacity .18s ease}
+body.pod-stage-fill #pod-pour-stream{opacity:1}
+.pour-stream{stroke-dasharray:60;stroke-dashoffset:60}
+body.pod-stage-fill .pour-stream{animation:pourFlow 1.9s linear both}
+.pour-drop{opacity:0}
+body.pod-stage-fill .pour-drop{animation:pourDrop .7s ease-in infinite}
+body.pod-stage-fill .pour-drop.d2{animation-delay:.18s}
+body.pod-stage-fill .pour-drop.d3{animation-delay:.34s}
+@keyframes pourFlow{
+  0%{stroke-dashoffset:60;opacity:0}
+  8%{stroke-dashoffset:30;opacity:1}
+  20%{stroke-dashoffset:0;opacity:1}
+  90%{stroke-dashoffset:0;opacity:1}
+  100%{stroke-dashoffset:-30;opacity:0}
+}
+@keyframes pourDrop{
+  0%{opacity:0;transform:translate(0,-6px) scale(.6)}
+  30%{opacity:1}
+  100%{opacity:0;transform:translate(-6px,20px) scale(1.1)}
+}
+
+/* Затяжка: LED пульсирует, корпус слегка вибрирует, дым — плотные клубы */
+body.pod-puffing #ejuice-bottle-tilt{opacity:.55}
+
+#pod-smoke .pod-puff{opacity:0;transform-box:fill-box;transform-origin:50% 85%}
+body.pod-puffing #pod-smoke .pod-puff{animation:podPuff var(--dur,4.25s) cubic-bezier(.2,.55,.25,1) var(--delay,0s) both}
+.pod-puff.p1{--dx:-14px;--delay:0s;--dur:4.1s}
+.pod-puff.p2{--dx:22px;--delay:.05s;--dur:4.2s}
+.pod-puff.p3{--dx:-34px;--delay:.1s;--dur:4.15s}
+.pod-puff.p4{--dx:12px;--delay:.15s;--dur:4.25s}
+.pod-puff.p5{--dx:38px;--delay:.22s;--dur:4.2s}
+.pod-puff.p6{--dx:-48px;--delay:.28s;--dur:4.3s}
+.pod-puff.p7{--dx:28px;--delay:.34s;--dur:4.15s}
+.pod-puff.p8{--dx:-22px;--delay:.4s;--dur:4.25s}
+.pod-puff.p9{--dx:46px;--delay:.46s;--dur:4.2s}
+.pod-puff.p10{--dx:-40px;--delay:.5s;--dur:4.3s}
+.pod-puff.p11{--dx:18px;--delay:.56s;--dur:4.2s}
+.pod-puff.p12{--dx:-8px;--delay:.62s;--dur:4.25s}
+@keyframes podPuff{
+  0%{opacity:0;transform:translate(0,6px) scale(.28)}
+  10%{opacity:.92}
+  30%{opacity:.82;transform:translate(calc(var(--dx) * .3),-92px) scale(1.05)}
+  62%{opacity:.62;transform:translate(calc(var(--dx) * .68),-208px) scale(1.55)}
+  100%{opacity:0;transform:translate(var(--dx),-330px) scale(2.25)}
+}
+@keyframes podPuffShake{0%,100%{transform:none}25%{transform:translateY(-2px) rotate(-.5deg)}75%{transform:translateY(-1px) rotate(.5deg)}}
+@keyframes ledSegPulse{from{opacity:.45}to{opacity:1}}
+@keyframes ledHaloPulse{from{opacity:.45}to{opacity:.95}}
+@keyframes dotPulse{from{opacity:.55}to{opacity:1}}
+@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(8px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+@keyframes toastShake{0%,100%{margin-left:0}20%{margin-left:-7px}40%{margin-left:6px}60%{margin-left:-4px}80%{margin-left:3px}}
+
+/* Отказ (нет подика или жижи): лёгкое возмущение сцены */
+#pod-scene.pod-refuse #pod-device-inner,
+#pod-scene.pod-refuse #ejuice-bottle-tilt{animation:podRefuseShake .5s ease}
+@keyframes podRefuseShake{0%,100%{transform:none}20%{transform:translateX(-6px)}40%{transform:translateX(5px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+
+/* Адаптив сцены подика и карточек каталога */
+@media (max-width:720px){
+  .pod-hud{top:8px;right:8px;gap:7px;max-width:calc(100% - 16px);padding:7px 8px 7px 10px;flex-wrap:wrap;justify-content:flex-end}
+  .pod-hud-kicker{font-size:7.5px;letter-spacing:1.4px}
+  .pod-hud-status{font-size:12.5px}
+  .pod-hud-exit{padding:5px 8px;font-size:10px}
+  .pod-hud-puffs{padding:4px 7px;font-size:10px}
+  .pod-toast{bottom:11%;max-width:calc(100% - 32px);padding:9px 12px;font-size:12.5px}
+  .ecig-toolbar{margin-bottom:10px}
+  .ecig-item-btn{flex-wrap:wrap;gap:12px;padding:12px}
+  .ecig-item-preview{width:58px;height:82px}
+  .ecig-item-preview svg{width:48px;height:72px}
+  .ecig-item-body{flex:1 1 150px}
+  .ecig-item-name{font-size:15.5px}
+  .ecig-item-cta{padding:6px 10px;font-size:10px;margin-left:auto}
+}
+
+/* Уменьшенное движение: анимации отключаются, состояния и дым остаются понятными */
+@media (prefers-reduced-motion:reduce){
+  #pod-scene,#pod-device-inner,#pod-drip,#ejuice-bottle-tilt,#pod-pour-stream,.pod-toast.is-visible,#pod-mouth-glow{transition:none}
+  body.pod-puffing #pod-device-inner,
+  body.pod-puffing #pod-smoke .pod-puff,
+  body.pod-puffing .xros-led-seg,
+  body.pod-puffing .xros-led-halo,
+  #pod-scene.pod-refuse #pod-device-inner,
+  #pod-scene.pod-refuse #ejuice-bottle-tilt,
+  body.pod-pouring #ejuice-bottle-tilt,
+  body.pod-pouring .pour-stream,
+  body.pod-pouring .pour-drop,
+  .pod-toast.is-refusal{animation:none}
+  .pod-hud-dot{animation:none !important}
+  body.pod-puffing #pod-smoke .pod-puff{opacity:0}
+  body.pod-puffing #pod-smoke .pod-puff.p1,
+  body.pod-puffing #pod-smoke .pod-puff.p2,
+  body.pod-puffing #pod-smoke .pod-puff.p3,
+  body.pod-puffing #pod-smoke .pod-puff.p4,
+  body.pod-puffing #pod-smoke .pod-puff.p5{opacity:.55}
+  body.pod-puffing #pod-mouth-glow{opacity:.9}
+}
+
+/* ============================================================
+   ПРАВКА: HUD — счётчик затяжек вместо счётчика сигарет, остаток флакона
+   ============================================================ */
+.hud-counter-puffs{display:none;right:3.2%} /* слегка правее счётчика сигарет, тот же стиль */
+body.mode-ecig #counter{display:none}
+body.mode-ecig .hud-counter-puffs{display:block}
+
+.pod-hud-bottle{flex:0 0 auto;padding:5px 9px;border:1px solid rgba(224,69,79,.4);border-radius:999px;background:rgba(224,69,79,.08);color:#ffc9c4;font-size:11px;white-space:nowrap}
+.pod-hud-bottle[hidden]{display:none !important}
+.pod-hud-bottle.is-empty{border-color:rgba(224,122,114,.75);background:rgba(224,69,79,.2);color:#ffd9d4;font-weight:700}
+@media (max-width:720px){ .pod-hud-bottle{padding:4px 7px;font-size:10px} }
+
+#bottle-empty-tag{display:none}
+body.mode-ecig.bottle-empty #bottle-empty-tag{display:inline}
+body.mode-ecig.has-liquid.bottle-empty #ejuice-bottle-tilt{opacity:.72}
+
+/* каталог: остаток во флаконе */
+.ecig-item-volume{display:block;margin-top:6px;font-size:11.5px;letter-spacing:.4px;color:#d9b86a}
+.ecig-item-volume.is-empty{color:#e07a72;font-weight:700}
+
+/* ============================================================
+   ПРАВКА: удержание затяжки — индикатор, canvas дыма, LED
+   ============================================================ */
+#stage{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#smoke-canvas{position:absolute;left:0;top:0;pointer-events:none}
+.xros-led-seg,.xros-led-halo,#pod-mouth-glow{transition:opacity .3s ease}
+
+.puff-meter{
+  position:absolute;left:50%;bottom:17%;transform:translateX(-50%);z-index:26;
+  width:min(280px,72%);padding:10px 14px 12px;
+  background:rgba(18,18,20,.78);border:1px solid rgba(255,255,255,.14);border-radius:12px;
+  color:#f3f1ed;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+  box-shadow:0 10px 28px rgba(0,0,0,.35);pointer-events:none;
+  font-family:'Palatino Linotype','Book Antiqua',Georgia,'Times New Roman',serif;
+}
+.puff-meter[hidden]{display:none !important}
+.puff-meter-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px;font-size:12.5px}
+.puff-meter-label{font-weight:700;letter-spacing:.3px}
+.puff-meter-time{opacity:.7;font-variant-numeric:tabular-nums}
+.puff-meter-bar{height:6px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}
+.puff-meter-bar i{display:block;width:100%;height:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#d9b86a,#ff8a3a 65%,#e2333b)}
+.puff-meter[data-kind="pod"] .puff-meter-bar i{background:linear-gradient(90deg,#8fe3ff,#5fd0ef 60%,#e6fbff)}
+@media (max-width:720px){ .puff-meter{bottom:15%;padding:8px 12px 10px} }

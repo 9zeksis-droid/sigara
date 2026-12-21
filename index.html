@@ -3,12 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ember</title>
+<meta name="theme-color" content="#0b0c0f">
+<title>Ember Studio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0c0f'/%3E%3Cpath d='M16 6c4 5 7 8 7 12a7 7 0 0 1-14 0c0-4 3-7 7-12z' fill='%23d9b86a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="./style.css">
 </head>
-<body>
+<body data-bg="graphite">
+<!-- ПРАВКА: единый полноэкранный атмосферный фон (вместо круга) -->
+<div id="bg" class="bg" aria-hidden="true">
+  <div class="bg-base"></div>
+  <div class="bg-glow bg-glow-a"></div>
+  <div class="bg-glow bg-glow-b"></div>
+  <div class="bg-texture"></div>
+  <div class="bg-vignette"></div>
+</div>
 <div class="scene-wrap">
-<svg id="stage" viewBox="0 0 1000 1000" role="button" tabindex="0" aria-label="Зажечь сигарету">
+<svg id="stage" viewBox="0 0 1000 1000" role="button" tabindex="0" aria-label="Открыть пачку" data-cig-phase="pack_closed">
 <defs>
  <linearGradient id="paperG" x1="0" y1="0" x2="1" y2="0">
   <stop offset="0" stop-color="#d8d6d1"/>
@@ -334,12 +344,8 @@
  </filter>
 </defs>
 
-<!-- центральный круг -->
-<circle cx="500" cy="500" r="470" fill="#2b2c2f" stroke="#8a8a8e" stroke-width="2" id="ring"/>
-<circle cx="500" cy="500" r="469" fill="none" stroke="#b0b0b4" stroke-width=".8" opacity=".18"/>
-<circle cx="500" cy="500" r="469" fill="url(#sceneGrain)"/>
-
-<g clip-path="url(#disc)">
+<!-- ПРАВКА: круговая рамка удалена — сцена бесшовно лежит на общем фоне -->
+<g id="scene-layer">
  <g id="scene">
 
   <!-- СИГАРЕТА (вертикальная, тонкая, догорает до фильтра) -->
@@ -385,7 +391,7 @@
       <ellipse id="ember-glow" cx="352" cy="336" rx="18" ry="12" fill="url(#emberG)"/>
       <ellipse id="ember-core" cx="352" cy="341" rx="11" ry="4.5" fill="#ff9a4a" opacity=".88"/>
       <path id="ember-crack" d="M341 341 C345 338, 348 344, 352 340 C356 336, 360 343, 363 340" fill="none" stroke="#ffd58a" stroke-width="1.2" stroke-linecap="round" opacity=".95"/>
-      <path d="M344 337 C347 335, 350 339, 353 336 C356 334, 359 337, 361 335" fill="none" stroke="#ffb067" stroke-width=".8" stroke-linecap="round" opacity=".75"/>
+      <path id="ember-spark" d="M344 337 C347 335, 350 339, 353 336 C356 334, 359 337, 361 335" fill="none" stroke="#ffb067" stroke-width=".8" stroke-linecap="round" opacity="0"/>
      </g>
     </g>
 
@@ -398,6 +404,8 @@
      <path class="smoke-s s5" d="M357 316 C366 292 354 274 362 250 C370 230 360 214 366 196" stroke="#e8e8e8" stroke-width="1.2"/>
     </g>
    </g>
+   <!-- ПРАВКА (v5): хитбокс сигареты — поджечь можно только нажатием на неё -->
+   <rect id="cigHit" x="322" y="445" width="60" height="420" fill="rgba(0,0,0,0)" pointer-events="all"/>
   </g>
 
   <!-- ПАЧКИ (переключаются по выбору) -->
@@ -1081,6 +1089,8 @@
     </g>
    </g>
   </g>
+  <!-- ПРАВКА (v5): хитбокс пачки — достать сигарету; не поджигает и не тянет -->
+  <rect id="packHit" x="472" y="268" width="312" height="590" fill="rgba(0,0,0,0)" pointer-events="all"/>
   </g><!-- закрыта обёртка #pack, чтобы сцена подика не наследовала её анимации -->
 
   <!-- НОВОЕ: сцена электронного режима — подик XROS 5, флакон жижи, заливка и дым -->
@@ -1227,18 +1237,40 @@
   <div class="hud-panel hud-panel-left">
     <div class="hud-topbar">
     <div class="search-wrap">
-      <button id="search-toggle" class="icon-btn" type="button" aria-label="Открыть выбор пачки или зажигалки" aria-expanded="false" aria-controls="search-dropdown">
+      <button id="search-toggle" class="icon-btn" type="button" aria-label="Поиск по пачкам и зажигалкам" aria-expanded="false" aria-controls="search-dropdown" title="Поиск по каталогу">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="6.5"></circle>
           <line x1="16.2" y1="16.2" x2="21" y2="21"></line>
         </svg>
       </button>
+      <!-- ПРАВКА: единый поиск (ввод + фильтр категорий + результаты по активному режиму) -->
       <div id="search-dropdown" class="hud-dropdown search-dropdown compact-menu" hidden>
-        <div class="search-tabs">
-          <button class="search-tab is-active" data-tab="packs" type="button">Пачки</button>
-          <button class="search-tab" data-tab="lighters" type="button">Зажигалки</button>
+        <label class="search-field">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><line x1="16.2" y1="16.2" x2="21" y2="21"/></svg>
+          <input id="search-input" class="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Поиск по пачкам и зажигалкам…" aria-label="Поиск по каталогу">
+        </label>
+        <div id="search-chips" class="search-chips" role="group" aria-label="Категории"></div>
+        <div id="search-results" class="search-results" role="listbox" aria-label="Результаты поиска"></div>
+      </div>
+    </div>
+    <!-- ПРАВКА: выбор атмосферного фона -->
+    <div class="bg-wrap">
+      <button id="bg-toggle" class="icon-btn" type="button" aria-label="Выбрать фон" aria-expanded="false" aria-controls="bg-dropdown" title="Фон">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3.5c-4.7 0-8.5 3.6-8.5 8.1 0 4.4 3.6 7.9 8.1 7.9 1.4 0 2.4-.8 2.4-1.9 0-.6-.2-1-.5-1.4-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.9-1.8h1.9c2 0 3.7-1.5 3.7-3.4 0-3.8-3.7-6.2-8.5-6.2z"></path>
+          <circle cx="7.6" cy="11.4" r="1"></circle><circle cx="10.6" cy="7.6" r="1"></circle><circle cx="15.2" cy="8.4" r="1"></circle>
+        </svg>
+      </button>
+      <div id="bg-dropdown" class="hud-dropdown bg-menu" hidden>
+        <div class="bg-menu-head">
+          <span class="bg-menu-title">Атмосфера</span>
+          <span class="bg-menu-hint">мгновенно</span>
         </div>
-        <div id="search-results" class="search-results"></div>
+        <div id="bg-list" class="bg-list" role="group" aria-label="Фоны"></div>
+        <div class="bg-menu-foot">
+          <button id="reset-session" class="bg-reset" type="button">Сбросить сессию</button>
+          <span class="bg-foot-hint">Начать заново</span>
+        </div>
       </div>
     </div>
     <button id="sound-toggle" class="icon-btn sound-toggle" type="button" aria-pressed="true" aria-label="Выключить звук" title="Звук">
@@ -1302,29 +1334,35 @@
   </div>
 </div>
 
-<!-- НОВОЕ: кнопка «Электронные сигареты» в левом нижнем углу -->
-<button id="ecig-toggle" class="ecig-toggle" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="ecig-modal">
+<!-- ПРАВКА: переключатель режима (подпись и иконка меняются из script.js) -->
+<button id="ecig-toggle" class="ecig-toggle mode-toggle" type="button" aria-label="Переключить на электронные сигареты" title="Переключить режим">
   <span class="ecig-toggle-icon" aria-hidden="true">
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <svg class="mode-icon mode-icon-ecig" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
       <rect x="9" y="5" width="6" height="12" rx="2.4"></rect>
       <path d="M10.5 2.8v2.2M13.5 2.8v2.2"></path>
       <path d="M8 20.2c1.3-1 2.7-1 4 0s2.7 1 4 0"></path>
     </svg>
+    <svg class="mode-icon mode-icon-cig" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3.5" y="8.5" width="17" height="8" rx="1.8"></rect>
+      <path d="M8.5 8.5v8"></path>
+      <path d="M17.2 8.5v8" stroke-dasharray="1.5 2"></path>
+      <path d="M14.5 3.2c-1 1.3-.4 2.2.6 3.2"></path>
+    </svg>
   </span>
   <span class="ecig-toggle-copy">
-    <span class="ecig-toggle-kicker">Альтернатива</span>
-    <span class="ecig-toggle-label">Электронные сигареты</span>
+    <span id="mode-toggle-kicker" class="ecig-toggle-kicker">Режим · Сигареты</span>
+    <span id="mode-toggle-label" class="ecig-toggle-label">Переключить на электронные сигареты</span>
   </span>
-  <span class="ecig-toggle-arrow" aria-hidden="true">→</span>
+  <span class="ecig-toggle-arrow" aria-hidden="true">⇄</span>
 </button>
 
-<!-- НОВОЕ: модальное окно «Электронные сигареты» (контент рендерится из script.js) -->
+<!-- ПРАВКА: каталог-пикер электронных сигарет (подики / жижа / скоро «Одноразки») -->
 <div id="ecig-modal" class="ecig-modal" hidden>
   <div class="ecig-backdrop" data-ecig-close></div>
   <section class="ecig-dialog" role="dialog" aria-modal="true" aria-labelledby="ecig-title">
     <header class="ecig-head">
       <div class="ecig-head-top">
-        <span class="ecig-kicker">Ember · Альтернатива</span>
+        <span class="ecig-kicker">Ember · Электронные сигареты</span>
         <button id="ecig-close" class="ecig-close" type="button" aria-label="Закрыть" data-ecig-close>
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
             <path d="M6 6l12 12M18 6L6 18"></path>
@@ -1337,7 +1375,6 @@
       </div>
       <h2 id="ecig-title" class="ecig-title">Электронные сигареты</h2>
       <p id="ecig-sub" class="ecig-sub">Подики, жидкость и готовые решения</p>
-      <!-- НОВОЕ: уведомление каталога (например, если сигарета ещё догорает) -->
       <p id="ecig-notice" class="ecig-notice" role="status" hidden></p>
     </header>
     <div id="ecig-body" class="ecig-body"></div>
@@ -1348,10 +1385,31 @@
   </section>
 </div>
 
+<!-- ПРАВКА: стартовый экран / пошаговый выбор режима и снаряжения -->
+<div id="start-screen" class="start-screen" hidden>
+  <div class="start-backdrop" aria-hidden="true"></div>
+  <section class="start-card" role="dialog" aria-modal="true" aria-labelledby="start-title" aria-describedby="start-sub">
+    <header class="start-head">
+      <span id="start-kicker" class="start-kicker">Ember Studio</span>
+      <span id="start-step" class="start-step"></span>
+    </header>
+    <h2 id="start-title" class="start-title">Выберите формат</h2>
+    <p id="start-sub" class="start-sub"></p>
+    <div id="start-options" class="start-options"></div>
+    <footer class="start-foot">
+      <button id="start-back" class="btn-ghost" type="button" hidden>← Назад</button>
+      <button id="start-cancel" class="btn-ghost" type="button" hidden>Позже</button>
+      <span class="start-foot-spacer"></span>
+      <button id="start-next" class="btn-primary" type="button" hidden>Продолжить →</button>
+    </footer>
+  </section>
+</div>
+
 <!-- Относительные пути (./...) для локального запуска и хостинга -->
 <script src="./burn-sound.js"></script>
 <script src="./ignite-sound.js"></script>
 <script src="./cig-sound.js"></script>
+<script src="./vape-sound.js"></script>
 <script src="./script.js"></script>
 </body>
 </html>
